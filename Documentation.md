@@ -44,26 +44,26 @@ Or, comments can be added to the end of an expression:
 
 ### App buttons
 
-![eraser](https://github.com/bornova/numara-calculator/assets/35872220/7346ef04-88b0-45cf-8d8c-de158785a668) - Clear all calculations from the panel.
+![eraser](https://github.com/bornova/numara-calculator/assets/35872220/7346ef04-88b0-45cf-8d8c-de158785a668) Clear all calculations from the panel.
 
-![printer](https://github.com/bornova/numara-calculator/assets/35872220/bdc6e54e-6534-405d-a705-bb97b052ff06) - Send calculations to printer.
+![printer](https://github.com/bornova/numara-calculator/assets/35872220/bdc6e54e-6534-405d-a705-bb97b052ff06) Send calculations to printer.
 
-![copy](https://github.com/bornova/numara-calculator/assets/35872220/af2e6721-3da8-4ec0-8dd4-2626e75b03b5) - Copy all calculations with answers to clipboard.
+![copy](https://github.com/bornova/numara-calculator/assets/35872220/af2e6721-3da8-4ec0-8dd4-2626e75b03b5) Copy all calculations with answers to clipboard.
 
-![save](https://github.com/bornova/numara-calculator/assets/35872220/0fd289d7-f35b-484a-8a62-413545474f21) - Save calculations internally on localStorage so they can be recalled a later time. Also allows to export the calculations to be saved on user's local drive (desktop app only).
+![save](https://github.com/bornova/numara-calculator/assets/35872220/0fd289d7-f35b-484a-8a62-413545474f21) Save calculations internally on localStorage so they can be recalled a later time. Also allows to export the calculations to be saved on user's local drive (desktop app only).
 
-![folder](https://github.com/bornova/numara-calculator/assets/35872220/0ff1dfc3-0e29-4f43-916f-b69d17594c44) - Open calculations which are saved internally in localStorage. Also allows to import calculations from a previously exported file from user's local drive (desktop app only).
+![folder](https://github.com/bornova/numara-calculator/assets/35872220/0ff1dfc3-0e29-4f43-916f-b69d17594c44) Open calculations which are saved internally in localStorage. Also allows to import calculations from a previously exported file from user's local drive (desktop app only).
 
-![braces](https://github.com/bornova/numara-calculator/assets/35872220/c3681ed5-4690-44c3-9001-009165676c3c) - User defined functions and units.
+![braces](https://github.com/bornova/numara-calculator/assets/35872220/c3681ed5-4690-44c3-9001-009165676c3c) User defined functions and units.
 
-![settings](https://github.com/bornova/numara-calculator/assets/35872220/d96612ac-c794-4219-99c7-1badddca4ab2) - Open app settings dialog.
+![settings](https://github.com/bornova/numara-calculator/assets/35872220/d96612ac-c794-4219-99c7-1badddca4ab2) Open app settings.
 
-![info](https://github.com/bornova/numara-calculator/assets/35872220/f28ac9c7-53d9-4917-b739-4b40c798e425) - Shows information about Numara such as version information and related links.
+![info](https://github.com/bornova/numara-calculator/assets/35872220/f28ac9c7-53d9-4917-b739-4b40c798e425) Show information about Numara such as version information and related links.
 App update information is also displayed here. If an update is available, the update status will be displayed in this dialog.
 
 ### Panel divider
 
-Verticle line that separates input values from the answers. It can be dragged left/right to reposition or turned off completely in Settings which will align the answers to the right.
+Vertical line that separates input values from the answers. It can be dragged left/right to reposition or turned off completely in Settings which will align the answers to the right.
 
 ### User defined functions and units
 
@@ -136,7 +136,7 @@ More information on creating units can be found here: [Math.js User-Defined Unit
 
 `Thousand separator` On | Off
 
-- Choose whether to use thousand seprators for numbers grater than 999.
+- Choose whether to use thousand separators for numbers grater than 999.
 
   - `Copy with answer` On | Off
     Choose whether to include the thousand separator with the copied answer.
