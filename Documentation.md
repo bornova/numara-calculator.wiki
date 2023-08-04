@@ -30,7 +30,7 @@ When enabled, Numara imports currency rates from floatrates.com as units and the
 
 ### Commenting
 
-Any text starting with `//` or `#` will be treated as a comment. You cn comment an entiire line:
+Any text starting with `//` or `#` will be treated as a comment. You can comment an entire line:
 
     // This is a comment line
     # So is this
