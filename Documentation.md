@@ -44,29 +44,21 @@ Or, comments can be added to the end of an expression:
 
 ### App buttons
 
- -
 ![eraser](https://github.com/bornova/numara-calculator/assets/35872220/7346ef04-88b0-45cf-8d8c-de158785a668) - Clear all calculations from the panel.
 
-<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-printer"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg> -
-Send calculations to printer.
+![printer](https://github.com/bornova/numara-calculator/assets/35872220/bdc6e54e-6534-405d-a705-bb97b052ff06) - Send calculations to printer.
 
-<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg> -
-Copy all calculations with answers to clipboard.
+![copy](https://github.com/bornova/numara-calculator/assets/35872220/af2e6721-3da8-4ec0-8dd4-2626e75b03b5) - Copy all calculations with answers to clipboard.
 
-<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-save"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> -
-Save calculations internally on localStorage so they can be recalled a later time. Also allows to export the calculations to be saved on user's local drive (desktop app only).
+![save](https://github.com/bornova/numara-calculator/assets/35872220/0fd289d7-f35b-484a-8a62-413545474f21) - Save calculations internally on localStorage so they can be recalled a later time. Also allows to export the calculations to be saved on user's local drive (desktop app only).
 
-<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-folder"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg> -
-Open calculations which are saved internally in localStorage. Also allows to import calculations from a previously exported file from user's local drive (desktop app only).
+![folder](https://github.com/bornova/numara-calculator/assets/35872220/0ff1dfc3-0e29-4f43-916f-b69d17594c44) - Open calculations which are saved internally in localStorage. Also allows to import calculations from a previously exported file from user's local drive (desktop app only).
 
-<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-braces"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></svg> -
-User defined functions and units.
+![braces](https://github.com/bornova/numara-calculator/assets/35872220/c3681ed5-4690-44c3-9001-009165676c3c) - User defined functions and units.
 
-<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-settings"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg> -
-Open app settings dialog.
+![settings](https://github.com/bornova/numara-calculator/assets/35872220/d96612ac-c794-4219-99c7-1badddca4ab2) - Open app settings dialog.
 
-<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-info"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> -
-Shows information about Numara such as version information and related links.
+![info](https://github.com/bornova/numara-calculator/assets/35872220/f28ac9c7-53d9-4917-b739-4b40c798e425) - Shows information about Numara such as version information and related links.
 App update information is also displayed here. If an update is available, the update status will be displayed in this dialog.
 
 ### Panel divider
