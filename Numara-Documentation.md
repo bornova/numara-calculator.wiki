@@ -73,9 +73,9 @@ App update information is also displayed here. If an update is available, the up
 
 Verticle line that separates input values from the answers. It can be dragged left/right to reposition or turned off completely in Settings which will align the answers to the right.
 
-## User defined functions and units
+### User defined functions and units
 
-### Functions
+#### Functions
 
 Custom functions can be defined to be used in the calculator. Each custom function must be a typed as an object (name: function | value) and separated by a comma `,`
 
@@ -86,7 +86,7 @@ Custom functions can be defined to be used in the calculator. Each custom functi
 
 Above examples can be then used in Numara where `xyz(1, 2, 3)` outputs `6` and `test` outputs `123`
 
-### Units
+#### Units
 
 Custom units can be defined to be used in the calculator. Each custom unit must be a typed as an object (name: unit | unit object) and separated by a comma `,`.
 
