@@ -1,5 +1,3 @@
-Welcome to the numara-calculator wiki!
-
 In addition to all [constants](https://mathjs.org/docs/reference/constants.html), [functions](https://mathjs.org/docs/reference/functions.html), and [units](https://mathjs.org/docs/datatypes/units.html) provided by Math.js, following functionalities are provided:
 
 ### Shortcut keywords
