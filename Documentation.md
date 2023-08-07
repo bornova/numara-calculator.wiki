@@ -63,7 +63,7 @@ App update information is also displayed here. If an update is available, the up
 
 ### Panel divider
 
-Vertical line that separates input values from the answers. It can be dragged left/right to reposition or turned off completely in Settings which will align the answers to the right.
+Vertical line that separates input values from the answers. It can be dragged left/right to reposition or turned off completely in Settings which will align the answers to the right.  If repositioned, double clicking the divider resets its position.
 
 ### User defined functions and units
 
