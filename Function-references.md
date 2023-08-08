@@ -1,3 +1,219 @@
+### Algebra
+#### derivative
+Takes the derivative of an expression expressed in parser Nodes. The derivative will be taken over the supplied variable in the second parameter. If there are multiple variables in the expression, it will return a partial derivative.
+
+Syntax: `derivative(expr, variable)` `derivative(expr, variable, {simplify: boolean})`
+
+    derivative("2x^3", "x")
+    derivative("2x^3", "x", {simplify: false})
+    derivative("2x^2 + 3x + 4", "x")
+    derivative("sin(2x)", "x")
+    f = parse("x^2 + x")
+    x = parse("x")
+    df = derivative(f, x)
+    df.evaluate({x: 3})
+
+Also see: [simplify](#simplify), [parse](#parse), [evaluate](#evaluate)
+
+#### leafCount
+Computes the number of leaves in the parse tree of the given expression
+
+Syntax: `leafCount(expr)`
+
+    leafCount("e^(i*pi)-1")
+    leafCount(parse("{a: 22/7, b: 10^(1/2)}"))
+
+Also see: [simplify](#simplify)
+
+#### lsolve
+Finds one solution of the linear system L * x = b where L is an [n x n] lower triangular matrix and b is a [n] column vector.
+
+Syntax: `x=lsolve(L, b)`
+
+    a = [-2, 3; 2, 1]
+    b = [11, 9]
+    x = lsolve(a, b)
+
+Also see: [lsolveAll](#lsolveall), [lup](#lup), [lusolve](#lusolve), [usolve](#usolve), [matrix](#matrix), [sparse](#sparse)
+
+#### lsolveAll
+Finds all solutions of the linear system L * x = b where L is an [n x n] lower triangular matrix and b is a [n] column vector.
+
+Syntax: `x=lsolveAll(L, b)`
+
+    a = [-2, 3; 2, 1]
+    b = [11, 9]
+    x = lsolve(a, b)
+
+Also see: [lsolve](#lsolve), [lup](#lup), [lusolve](#lusolve), [usolve](#usolve), [matrix](#matrix), [sparse](#sparse)
+
+#### lup
+Calculate the Matrix LU decomposition with partial pivoting. Matrix A is decomposed in three matrices (L, U, P) where P * A = L * U
+
+Syntax: `lup(m)`
+
+    lup([[2, 1], [1, 4]])
+    lup(matrix([[2, 1], [1, 4]]))
+    lup(sparse([[2, 1], [1, 4]]))
+
+Also see: [lusolve](#lusolve), [lsolve](#lsolve), [usolve](#usolve), [matrix](#matrix), [sparse](#sparse), [slu](#slu), [qr](#qr)
+
+#### lusolve
+Solves the linear system A * x = b where A is an [n x n] matrix and b is a [n] column vector.
+
+Syntax: `x=lusolve(A, b)` `x=lusolve(lu, b)`
+
+    a = [-2, 3; 2, 1]
+    b = [11, 9]
+    x = lusolve(a, b)
+
+Also see: [lup](#lup), [slu](#slu), [lsolve](#lsolve), [usolve](#usolve), [matrix](#matrix), [sparse](#sparse)
+
+#### lyap
+Solves the Continuous-time Lyapunov equation AP+PA'+Q=0 for P
+
+Syntax: `lyap(A,Q)`
+
+    lyap([[-2, 0], [1, -4]], [[3, 1], [1, 3]])
+    A = [[-2, 0], [1, -4]]
+    Q = [[3, 1], [1, 3]]
+    lyap(A,Q)
+
+Also see: [schur](#schur), [sylvester](#sylvester)
+
+#### polynomialRoot
+Finds the roots of a univariate polynomial given by its coefficients starting from constant, linear, and so on, increasing in degree.
+
+Syntax: `x=polynomialRoot(-6, 3)` `x=polynomialRoot(4, -4, 1)` `x=polynomialRoot(-8, 12, -6, 1)`
+
+    a = polynomialRoot(-6, 11, -6, 1)
+
+Also see: [cbrt](#cbrt), [sqrt](#sqrt)
+
+#### qr
+Calculates the Matrix QR decomposition. Matrix `A` is decomposed in two matrices (`Q`, `R`) where `Q` is an orthogonal matrix and `R` is an upper triangular matrix.
+
+Syntax: `qr(A)`
+
+    qr([[1, -1,  4], [1,  4, -2], [1,  4,  2], [1,  -1, 0]])
+
+Also see: [lup](#lup), [slu](#slu), [matrix](#matrix)
+
+#### rationalize
+Transform a rationalizable expression in a rational fraction. If rational fraction is one variable polynomial then converts the numerator and denominator in canonical form, with decreasing exponents, returning the coefficients of numerator.
+
+Syntax: `rationalize(expr)` `rationalize(expr, scope)` `rationalize(expr, scope, detailed)`
+
+    rationalize("2x/y - y/(x+1)")
+    rationalize("2x/y - y/(x+1)", true)
+
+Also see: [simplify](#simplify)
+
+#### resolve
+Recursively substitute variables in an expression tree.
+
+Syntax: `resolve(node, scope)`
+
+    resolve(parse("1 + x"), { x: 7 })
+    resolve(parse("size(text)"), { text: "Hello World" })
+    resolve(parse("x + y"), { x: parse("3z") })
+    resolve(parse("3x"), { x: parse("y+z"), z: parse("w^y") })
+
+Also see: [simplify](#simplify), [evaluate](#evaluate)
+
+#### schur
+Performs a real Schur decomposition of the real matrix A = UTU'
+
+Syntax: `schur(A)`
+
+    schur([[1, 0], [-4, 3]])
+    A = [[1, 0], [-4, 3]]
+    schur(A)
+
+Also see: [lyap](#lyap), [sylvester](#sylvester)
+
+#### simplify
+Simplify an expression tree.
+
+Syntax: `simplify(expr)` `simplify(expr, rules)`
+
+    simplify("3 + 2 / 4")
+    simplify("2x + x")
+    f = parse("x * (x + 2 + x)")
+    simplified = simplify(f)
+    simplified.evaluate({x: 2})
+
+Also see: [simplifyCore](#simplifycore), [derivative](#derivative), [evaluate](#evaluate), [parse](#parse), [rationalize](#rationalize), [resolve](#resolve)
+
+#### simplifyConstant
+Replace constant subexpressions of node with their values.
+
+Syntax: `simplifyConstant(expr)` `simplifyConstant(expr, options)`
+
+    simplifyConstant("(3-3)*x")
+    simplifyConstant(parse("z-cos(tau/8)"))
+
+Also see: [simplify](#simplify), [simplifyCore](#simplifycore), [evaluate](#evaluate)
+
+#### simplifyCore
+Perform simple one-pass simplifications on an expression tree.
+
+Syntax: `simplifyCore(node)`
+
+    simplifyCore(parse("0*x"))
+    simplifyCore(parse("(x+0)*2"))
+
+Also see: [simplify](#simplify), [simplifyConstant](#simplifyconstant), [evaluate](#evaluate)
+
+#### slu
+Calculate the Matrix LU decomposition with full pivoting. Matrix A is decomposed in two matrices (L, U) and two permutation vectors (pinv, q) where P * A * Q = L * U
+
+Syntax: `slu(A, order, threshold)`
+
+    slu(sparse([4.5, 0, 3.2, 0; 3.1, 2.9, 0, 0.9; 0, 1.7, 3, 0; 3.5, 0.4, 0, 1]), 1, 0.001)
+
+Also see: [lusolve](#lusolve), [lsolve](#lsolve), [usolve](#usolve), [matrix](#matrix), [sparse](#sparse), [lup](#lup), [qr](#qr)
+
+#### sylvester
+Solves the real-valued Sylvester equation AX+XB=C for X
+
+Syntax: `sylvester(A,B,C)`
+
+    sylvester([[-1, -2], [1, 1]], [[-2, 1], [-1, 2]], [[-3, 2], [3, 0]])
+    A = [[-1, -2], [1, 1]]; B = [[2, -1], [1, -2]]; C = [[-3, 2], [3, 0]]
+    sylvester(A, B, C)
+
+Also see: [schur](#schur), [lyap](#lyap)
+
+#### symbolicEqual
+Returns true if the difference of the expressions simplifies to 0
+
+Syntax: `symbolicEqual(expr1, expr2)` `symbolicEqual(expr1, expr2, options)`
+
+    symbolicEqual("x*y","y*x")
+    symbolicEqual("abs(x^2)", "x^2")
+    symbolicEqual("abs(x)", "x", {context: {abs: {trivial: true}}})
+
+Also see: [simplify](#simplify), [evaluate](#evaluate)
+
+#### usolve
+Finds one solution of the linear system U * x = b where U is an [n x n] upper triangular matrix and b is a [n] column vector.
+
+Syntax: `x=usolve(U, b)`
+
+    x=usolve(sparse([1, 1, 1, 1; 0, 1, 1, 1; 0, 0, 1, 1; 0, 0, 0, 1]), [1; 2; 3; 4])
+
+Also see: [usolveAll](#usolveall), [lup](#lup), [lusolve](#lusolve), [lsolve](#lsolve), [matrix](#matrix), [sparse](#sparse)
+
+#### usolveAll
+Finds all solutions of the linear system U * x = b where U is an [n x n] upper triangular matrix and b is a [n] column vector.
+
+Syntax: `x=usolve(U, b)`
+
+    x=usolve(sparse([1, 1, 1, 1; 0, 1, 1, 1; 0, 0, 1, 1; 0, 0, 0, 1]), [1; 2; 3; 4])
+
+Also see: [usolve](#usolve), [lup](#lup), [lusolve](#lusolve), [lsolve](#lsolve), [matrix](#matrix), [sparse](#sparse)
+
 ### Arithmetic
 #### abs
 Compute the absolute value.
@@ -306,444 +522,119 @@ Syntax: `xgcd(a, b)`
 
 Also see: [gcd](#gcd), [lcm](#lcm)
 
-### Trigonometry
-#### acos
-Compute the inverse cosine of a value in radians.
+### Bitwise
+#### bitAnd
+Bitwise AND operation. Performs the logical AND operation on each pair of the corresponding bits of the two given values by multiplying them. If both bits in the compared position are 1, the bit in the resulting binary representation is 1, otherwise, the result is 0
 
-Syntax: `acos(x)`
+Syntax: `x & y` `bitAnd(x, y)`
 
-    acos(0.5)
-    acos(cos(2.3))
+    5 & 3
+    bitAnd(53, 131)
+    [1, 12, 31] & 42
 
-Also see: [cos](#cos), [atan](#atan), [asin](#asin)
+Also see: [bitNot](#bitnot), [bitOr](#bitor), [bitXor](#bitxor), [leftShift](#leftshift), [rightArithShift](#rightarithshift), [rightLogShift](#rightlogshift)
 
-#### acosh
-Calculate the hyperbolic arccos of a value, defined as `acosh(x) = ln(sqrt(x^2 - 1) + x)`.
+#### bitNot
+Bitwise NOT operation. Performs a logical negation on each bit of the given value. Bits that are 0 become 1, and those that are 1 become 0.
 
-Syntax: `acosh(x)`
+Syntax: `~x` `bitNot(x)`
 
-    acosh(1.5)
+    ~1
+    ~2
+    bitNot([2, -3, 4])
 
-Also see: [cosh](#cosh), [asinh](#asinh), [atanh](#atanh)
+Also see: [bitAnd](#bitand), [bitOr](#bitor), [bitXor](#bitxor), [leftShift](#leftshift), [rightArithShift](#rightarithshift), [rightLogShift](#rightlogshift)
 
-#### acot
-Calculate the inverse cotangent of a value.
+#### bitOr
+Bitwise OR operation. Performs the logical inclusive OR operation on each pair of corresponding bits of the two given values. The result in each position is 1 if the first bit is 1 or the second bit is 1 or both bits are 1, otherwise, the result is 0.
 
-Syntax: `acot(x)`
+Syntax: `x | y` `bitOr(x, y)`
 
-    acot(0.5)
-    acot(cot(0.5))
-    acot(2)
+    5 | 3
+    bitOr([1, 2, 3], 4)
 
-Also see: [cot](#cot), [atan](#atan)
+Also see: [bitAnd](#bitand), [bitNot](#bitnot), [bitXor](#bitxor), [leftShift](#leftshift), [rightArithShift](#rightarithshift), [rightLogShift](#rightlogshift)
 
-#### acoth
-Calculate the hyperbolic arccotangent of a value, defined as `acoth(x) = (ln((x+1)/x) + ln(x/(x-1))) / 2`.
+#### bitXor
+Bitwise XOR operation, exclusive OR. Performs the logical exclusive OR operation on each pair of corresponding bits of the two given values. The result in each position is 1 if only the first bit is 1 or only the second bit is 1, but will be 0 if both are 0 or both are 1.
 
-Syntax: `acoth(x)`
+Syntax: `bitXor(x, y)`
 
-    acoth(2)
-    acoth(0.5)
+    bitOr(1, 2)
+    bitXor([2, 3, 4], 4)
 
-Also see: [acsch](#acsch), [asech](#asech)
+Also see: [bitAnd](#bitand), [bitNot](#bitnot), [bitOr](#bitor), [leftShift](#leftshift), [rightArithShift](#rightarithshift), [rightLogShift](#rightlogshift)
 
-#### acsc
-Calculate the inverse cotangent of a value.
+#### leftShift
+Bitwise left logical shift of a value x by y number of bits.
 
-Syntax: `acsc(x)`
+Syntax: `x << y` `leftShift(x, y)`
 
-    acsc(2)
-    acsc(csc(0.5))
-    acsc(0.5)
+    4 << 1
+    8 >> 1
 
-Also see: [csc](#csc), [asin](#asin), [asec](#asec)
+Also see: [bitAnd](#bitand), [bitNot](#bitnot), [bitOr](#bitor), [bitXor](#bitxor), [rightArithShift](#rightarithshift), [rightLogShift](#rightlogshift)
 
-#### acsch
-Calculate the hyperbolic arccosecant of a value, defined as `acsch(x) = ln(1/x + sqrt(1/x^2 + 1))`.
+#### rightArithShift
+Bitwise right arithmetic shift of a value x by y number of bits.
 
-Syntax: `acsch(x)`
+Syntax: `x >> y` `rightArithShift(x, y)`
 
-    acsch(0.5)
+    8 >> 1
+    4 << 1
+    -12 >> 2
 
-Also see: [asech](#asech), [acoth](#acoth)
+Also see: [bitAnd](#bitand), [bitNot](#bitnot), [bitOr](#bitor), [bitXor](#bitxor), [leftShift](#leftshift), [rightLogShift](#rightlogshift)
 
-#### asec
-Calculate the inverse secant of a value.
+#### rightLogShift
+Bitwise right logical shift of a value x by y number of bits.
 
-Syntax: `asec(x)`
+Syntax: `x >>> y` `rightLogShift(x, y)`
 
-    asec(0.5)
-    asec(sec(0.5))
-    asec(2)
+    8 >>> 1
+    4 << 1
+    -12 >>> 2
 
-Also see: [acos](#acos), [acot](#acot), [acsc](#acsc)
+Also see: [bitAnd](#bitand), [bitNot](#bitnot), [bitOr](#bitor), [bitXor](#bitxor), [leftShift](#leftshift), [rightArithShift](#rightarithshift)
 
-#### asech
-Calculate the inverse secant of a value.
+### Combinatorics
+#### bellNumbers
+The Bell Numbers count the number of partitions of a set. A partition is a pairwise disjoint subset of S whose union is S. `bellNumbers` only takes integer arguments. The following condition must be enforced: n >= 0.
 
-Syntax: `asech(x)`
+Syntax: `bellNumbers(n)`
 
-    asech(0.5)
+    bellNumbers(3)
+    bellNumbers(8)
 
-Also see: [acsch](#acsch), [acoth](#acoth)
+Also see: [stirlingS2](#stirlings2)
 
-#### asin
-Compute the inverse sine of a value in radians.
+#### catalan
+The Catalan Numbers enumerate combinatorial structures of many different types. catalan only takes integer arguments. The following condition must be enforced: n >= 0.
 
-Syntax: `asin(x)`
+Syntax: `catalan(n)`
 
-    asin(0.5)
-    asin(sin(0.5))
+    catalan(3)
+    catalan(8)
 
-Also see: [sin](#sin), [acos](#acos), [atan](#atan)
+Also see: [bellNumbers](#bellnumbers)
 
-#### asinh
-Calculate the hyperbolic arcsine of a value, defined as `asinh(x) = ln(x + sqrt(x^2 + 1))`.
+#### composition
+The composition counts of n into k parts. composition only takes integer arguments. The following condition must be enforced: k <= n.
 
-Syntax: `asinh(x)`
+Syntax: `composition(n, k)`
 
-    asinh(0.5)
+    composition(5, 3)
 
-Also see: [acosh](#acosh), [atanh](#atanh)
+Also see: [combinations](#combinations)
 
-#### atan
-Compute the inverse tangent of a value in radians.
+#### stirlingS2
+he Stirling numbers of the second kind, counts the number of ways to partition a set of n labelled objects into k nonempty unlabelled subsets. `stirlingS2` only takes integer arguments. The following condition must be enforced: k <= n. If n = k or k = 1, then s(n,k) = 1.
 
-Syntax: `atan(x)`
+Syntax: `stirlingS2(n, k)`
 
-    atan(0.5)
-    atan(tan(0.5))
+    stirlingS2(5, 3)
 
-Also see: [tan](#tan), [acos](#acos), [asin](#asin)
-
-#### atan2
-Computes the principal value of the arc tangent of y/x in radians.
-
-Syntax: `atan2(y, x)`
-
-    atan2(2, 2) / pi
-    angle = 60 deg in rad
-    x = cos(angle)
-    y = sin(angle)
-    atan2(y, x)
-
-Also see: [sin](#sin), [cos](#cos), [tan](#tan)
-
-#### atanh
-Calculate the hyperbolic arctangent of a value, defined as `atanh(x) = ln((1 + x)/(1 - x)) / 2`.
-
-Syntax: `atanh(x)`
-
-    atanh(0.5)
-
-Also see: [acosh](#acosh), [asinh](#asinh)
-
-#### cos
-Compute the cosine of x in radians.
-
-Syntax: `cos(x)`
-
-    cos(2)
-    cos(pi / 4) ^ 2
-    cos(180 deg)
-    cos(60 deg)
-    sin(0.2)^2 + cos(0.2)^2
-
-Also see: [acos](#acos), [sin](#sin), [tan](#tan)
-
-#### cosh
-Compute the hyperbolic cosine of x in radians.
-
-Syntax: `cosh(x)`
-
-    cosh(0.5)
-
-Also see: [sinh](#sinh), [tanh](#tanh), [coth](#coth)
-
-#### cot
-Compute the cotangent of x in radians. Defined as 1/tan(x)
-
-Syntax: `cot(x)`
-
-    cot(2)
-    1 / tan(2)
-
-Also see: [sec](#sec), [csc](#csc), [tan](#tan)
-
-#### coth
-Compute the hyperbolic cotangent of x in radians.
-
-Syntax: `coth(x)`
-
-    coth(2)
-    1 / tanh(2)
-
-Also see: [sech](#sech), [csch](#csch), [tanh](#tanh)
-
-#### csc
-Compute the cosecant of x in radians. Defined as 1/sin(x)
-
-Syntax: `csc(x)`
-
-    csc(2)
-    1 / sin(2)
-
-Also see: [sec](#sec), [cot](#cot), [sin](#sin)
-
-#### csch
-Compute the hyperbolic cosecant of x in radians. Defined as 1/sinh(x)
-
-Syntax: `csch(x)`
-
-    csch(2)
-    1 / sinh(2)
-
-Also see: [sech](#sech), [coth](#coth), [sinh](#sinh)
-
-#### sec
-Compute the secant of x in radians. Defined as 1/cos(x)
-
-Syntax: `sec(x)`
-
-    sec(2)
-    1 / cos(2)
-
-Also see: [cot](#cot), [csc](#csc), [cos](#cos)
-
-#### sech
-Compute the hyperbolic secant of x in radians. Defined as 1/cosh(x)
-
-Syntax: `sech(x)`
-
-    sech(2)
-    1 / cosh(2)
-
-Also see: [coth](#coth), [csch](#csch), [cosh](#cosh)
-
-#### sin
-Compute the sine of x in radians.
-
-Syntax: `sin(x)`
-
-    sin(2)
-    sin(pi / 4) ^ 2
-    sin(90 deg)
-    sin(30 deg)
-    sin(0.2)^2 + cos(0.2)^2
-
-Also see: [asin](#asin), [cos](#cos), [tan](#tan)
-
-#### sinh
-Compute the hyperbolic sine of x in radians.
-
-Syntax: `sinh(x)`
-
-    sinh(0.5)
-
-Also see: [cosh](#cosh), [tanh](#tanh)
-
-#### tan
-Compute the tangent of x in radians.
-
-Syntax: `tan(x)`
-
-    tan(0.5)
-    sin(0.5) / cos(0.5)
-    tan(pi / 4)
-    tan(45 deg)
-
-Also see: [atan](#atan), [sin](#sin), [cos](#cos)
-
-#### tanh
-Compute the hyperbolic tangent of x in radians.
-
-Syntax: `tanh(x)`
-
-    tanh(0.5)
-    sinh(0.5) / cosh(0.5)
-
-Also see: [sinh](#sinh), [cosh](#cosh)
-
-### Operators
-#### add
-Add two values.
-
-Syntax: `x + y` `add(x, y)`
-
-    a = 2.1 + 3.6
-    a - 3.6
-    3 + 2i
-    3 cm + 2 inch
-    "2.3" + "4"
-
-Also see: [subtract](#subtract)
-
-#### divide
-Divide two values.
-
-Syntax: `x / y` `divide(x, y)`
-
-    a = 2 / 3
-    a * 3
-    4.5 / 2
-    3 + 4 / 2
-    (3 + 4) / 2
-    18 km / 4.5
-
-Also see: [multiply](#multiply)
-
-#### dotDivide
-Divide two values element wise.
-
-Syntax: `x ./ y` `dotDivide(x, y)`
-
-    a = [1, 2, 3; 4, 5, 6]
-    b = [2, 1, 1; 3, 2, 5]
-    a ./ b
-
-Also see: [multiply](#multiply), [dotMultiply](#dotmultiply), [divide](#divide)
-
-#### dotMultiply
-Multiply two values element wise.
-
-Syntax: `x .* y` `dotMultiply(x, y)`
-
-    a = [1, 2, 3; 4, 5, 6]
-    b = [2, 1, 1; 3, 2, 5]
-    a .* b
-
-Also see: [multiply](#multiply), [divide](#divide), [dotDivide](#dotdivide)
-
-#### dotPow
-Calculates the power of x to y element wise.
-
-Syntax: `x .^ y` `dotPow(x, y)`
-
-    a = [1, 2, 3; 4, 5, 6]
-    a .^ 2
-
-Also see: [pow](#pow)
-
-#### mod
-Calculates the modulus, the remainder of an integer division.
-
-Syntax: `x % y` `x mod y` `mod(x, y)`
-
-    7 % 3
-    11 % 2
-    10 mod 4
-    isOdd(x) = x % 2
-    isOdd(2)
-    isOdd(3)
-
-Also see: [divide](#divide)
-
-#### multiply
-multiply two values.
-
-Syntax: `x * y` `multiply(x, y)`
-
-    a = 2.1 * 3.4
-    a / 3.4
-    2 * 3 + 4
-    2 * (3 + 4)
-    3 * 2.1 km
-
-Also see: [divide](#divide)
-
-#### pow
-Calculates the power of x to y, x^y.
-
-Syntax: `x ^ y` `pow(x, y)`
-
-    2^3
-    2*2*2
-    1 + e ^ (pi * i)
-    pow([[1, 2], [4, 3]], 2)
-    pow([[1, 2], [4, 3]], -1)
-
-Also see: [multiply](#multiply), [nthRoot](#nthroot), [nthRoots](#nthroots), [sqrt](#sqrt)
-
-#### subtract
-subtract two values.
-
-Syntax: `x - y` `subtract(x, y)`
-
-    a = 5.3 - 2
-    a + 2
-    2/3 - 1/6
-    2 * 3 - 3
-    2.1 km - 500m
-
-Also see: [add](#add)
-
-#### unaryMinus
-Inverse the sign of a value. Converts booleans and strings to numbers.
-
-Syntax: `-x` `unaryMinus(x)`
-
-    -4.5
-    -(-5.6)
-    -"22"
-
-Also see: [add](#add), [subtract](#subtract), [unaryPlus](#unaryplus)
-
-#### unaryPlus
-Converts booleans and strings to numbers.
-
-Syntax: `+x` `unaryPlus(x)`
-
-    +true
-    +"2"
-
-Also see: [add](#add), [subtract](#subtract), [unaryMinus](#unaryminus)
-
-### Logical
-#### and
-Logical and. Test whether two values are both defined with a nonzero/nonempty value.
-
-Syntax: `x and y` `and(x, y)`
-
-    true and false
-    true and true
-    2 and 4
-
-Also see: [not](#not), [or](#or), [xor](#xor)
-
-#### not
-Logical not. Flips the boolean value of given argument.
-
-Syntax: `not x` `not(x)`
-
-    not true
-    not false
-    not 2
-    not 0
-
-Also see: [and](#and), [or](#or), [xor](#xor)
-
-#### or
-Logical or. Test if at least one value is defined with a nonzero/nonempty value.
-
-Syntax: `x or y` `or(x, y)`
-
-    true or false
-    false or false
-    0 or 4
-
-Also see: [not](#not), [and](#and), [xor](#xor)
-
-#### xor
-Logical exclusive or, xor. Test whether one and only one value is defined with a nonzero/nonempty value.
-
-Syntax: `x xor y` `xor(x, y)`
-
-    true xor false
-    false xor false
-    true xor true
-    0 xor 4
-
-Also see: [not](#not), [and](#and), [or](#or)
+Also see: [bellNumbers](#bellnumbers)
 
 ### Complex
 #### arg
@@ -792,44 +683,174 @@ Syntax: `re(x)`
 
 Also see: [im](#im), [conj](#conj), [abs](#abs), [arg](#arg)
 
-### Combinatorics
-#### bellNumbers
-The Bell Numbers count the number of partitions of a set. A partition is a pairwise disjoint subset of S whose union is S. `bellNumbers` only takes integer arguments. The following condition must be enforced: n >= 0.
+### Constants
+#### e
+Euler's number, the base of the natural logarithm. Approximately equal to 2.71828
 
-Syntax: `bellNumbers(n)`
+Syntax: `e`
 
-    bellNumbers(3)
-    bellNumbers(8)
+    e
+    e ^ 2
+    exp(2)
+    log(e)
 
-Also see: [stirlingS2](#stirlings2)
+Also see: [exp](#exp)
 
-#### catalan
-The Catalan Numbers enumerate combinatorial structures of many different types. catalan only takes integer arguments. The following condition must be enforced: n >= 0.
+#### false
+Boolean value false
 
-Syntax: `catalan(n)`
+Syntax: `false`
 
-    catalan(3)
-    catalan(8)
+    false
 
-Also see: [bellNumbers](#bellnumbers)
+Also see: [true](#true)
 
-#### composition
-The composition counts of n into k parts. composition only takes integer arguments. The following condition must be enforced: k <= n.
+#### i
+Imaginary unit, defined as i*i=-1. A complex number is described as a + b*i, where a is the real part, and b is the imaginary part.
 
-Syntax: `composition(n, k)`
+Syntax: `i`
 
-    composition(5, 3)
+    i
+    i * i
+    sqrt(-1)
 
-Also see: [combinations](#combinations)
+#### Infinity
+Infinity, a number which is larger than the maximum number that can be handled by a floating point number.
 
-#### stirlingS2
-he Stirling numbers of the second kind, counts the number of ways to partition a set of n labelled objects into k nonempty unlabelled subsets. `stirlingS2` only takes integer arguments. The following condition must be enforced: k <= n. If n = k or k = 1, then s(n,k) = 1.
+Syntax: `Infinity`
 
-Syntax: `stirlingS2(n, k)`
+    Infinity
+    1 / 0
 
-    stirlingS2(5, 3)
+#### LN10
+Returns the natural logarithm of 10, approximately equal to 2.302
 
-Also see: [bellNumbers](#bellnumbers)
+Syntax: `LN10`
+
+    LN10
+    log(10)
+
+#### LN2
+Returns the natural logarithm of 2, approximately equal to 0.693
+
+Syntax: `LN2`
+
+    LN2
+    log(2)
+
+#### LOG10E
+Returns the base-10 logarithm of E, approximately equal to 0.434
+
+Syntax: `LOG10E`
+
+    LOG10E
+    log(e, 10)
+
+#### LOG2E
+Returns the base-2 logarithm of E, approximately equal to 1.442
+
+Syntax: `LOG2E`
+
+    LOG2E
+    log(e, 2)
+
+#### NaN
+Not a number
+
+Syntax: `NaN`
+
+    NaN
+    0 / 0
+
+#### null
+Value null
+
+Syntax: `null`
+
+    null
+
+Also see: [true](#true), [false](#false)
+
+#### phi
+Phi is the golden ratio. Two quantities are in the golden ratio if their ratio is the same as the ratio of their sum to the larger of the two quantities. Phi is defined as `(1 + sqrt(5)) / 2` and is approximately 1.618034...
+
+Syntax: `phi`
+
+    phi
+
+#### pi
+The number pi is a mathematical constant that is the ratio of a circle's circumference to its diameter, and is approximately equal to 3.14159
+
+Syntax: `pi`
+
+    pi
+    sin(pi/2)
+
+Also see: [tau](#tau)
+
+#### SQRT1_2
+Returns the square root of 1/2, approximately equal to 0.707
+
+Syntax: `SQRT1_2`
+
+    SQRT1_2
+    sqrt(1/2)
+
+#### SQRT2
+Returns the square root of 2, approximately equal to 1.414
+
+Syntax: `SQRT2`
+
+    SQRT2
+    sqrt(2)
+
+#### tau
+Tau is the ratio constant of a circle's circumference to radius, equal to 2 * pi, approximately 6.2832.
+
+Syntax: `tau`
+
+    tau
+    2 * pi
+
+Also see: [pi](#pi)
+
+#### true
+Boolean value true
+
+Syntax: `true`
+
+    true
+
+Also see: [false](#false)
+
+#### e
+Euler's number, the base of the natural logarithm. Approximately equal to 2.71828
+
+Syntax: `e`
+
+    e
+    e ^ 2
+    exp(2)
+    log(e)
+
+Also see: [exp](#exp)
+
+#### pi
+The number pi is a mathematical constant that is the ratio of a circle's circumference to its diameter, and is approximately equal to 3.14159
+
+Syntax: `pi`
+
+    pi
+    sin(pi/2)
+
+Also see: [tau](#tau)
+
+#### version
+A string with the version number of math.js
+
+Syntax: `version`
+
+    version
 
 ### Construction
 #### bignumber
@@ -980,271 +1001,69 @@ Syntax: `value unit` `unit(value, unit)` `unit(string)`
 
 Also see: [bignumber](#bignumber), [boolean](#boolean), [complex](#complex), [index](#index), [matrix](#matrix), [number](#number), [string](#string)
 
-### Utils
-#### bin
-Format a number as binary
+### Geometry
+#### distance
+Calculates the Euclidean distance between two points.
 
-Syntax: `bin(value)`
+Syntax: `distance([x1, y1], [x2, y2])` `distance([[x1, y1], [x2, y2]])`
 
-    bin(2)
+    distance([0,0], [4,4])
+    distance([[0,0], [4,4]])
 
-Also see: [oct](#oct), [hex](#hex)
+#### intersect
+Computes the intersection point of lines and/or planes.
 
-#### clone
-Clone a variable. Creates a copy of primitive variables,and a deep copy of matrices
+Syntax: `intersect(expr1, expr2, expr3, expr4)` `intersect(expr1, expr2, expr3)`
 
-Syntax: `clone(x)`
+    intersect([0, 0], [10, 10], [10, 0], [0, 10])
+    intersect([1, 0, 1],  [4, -2, 2], [1, 1, 1, 6])
 
-    clone(3.5)
-    clone(2 - 4i)
-    clone(45 deg)
-    clone([1, 2; 3, 4])
-    clone("hello world")
+### Logical
+#### and
+Logical and. Test whether two values are both defined with a nonzero/nonempty value.
 
-#### format
-Format a value of any type as string.
+Syntax: `x and y` `and(x, y)`
 
-Syntax: `format(value)` `format(value, precision)`
+    true and false
+    true and true
+    2 and 4
 
-    format(2.3)
-    format(3 - 4i)
-    format([])
-    format(pi, 3)
+Also see: [not](#not), [or](#or), [xor](#xor)
 
-Also see: [print](#print)
+#### not
+Logical not. Flips the boolean value of given argument.
 
-#### hasNumericValue
-Test whether a value is an numeric value. In case of a string, true is returned if the string contains a numeric value.
+Syntax: `not x` `not(x)`
 
-Syntax: `hasNumericValue(x)`
+    not true
+    not false
+    not 2
+    not 0
 
-    hasNumericValue(2)
-    hasNumericValue("2")
-    isNumeric("2")
-    hasNumericValue(0)
-    hasNumericValue(bignumber(500))
-    hasNumericValue(fraction(0.125))
-    hasNumericValue(2 + 3i)
-    hasNumericValue([2.3, "foo", false])
+Also see: [and](#and), [or](#or), [xor](#xor)
 
-Also see: [isInteger](#isinteger), [isZero](#iszero), [isNegative](#isnegative), [isPositive](#ispositive), [isNaN](#isnan), [isNumeric](#isnumeric)
+#### or
+Logical or. Test if at least one value is defined with a nonzero/nonempty value.
 
-#### hex
-Format a number as hexadecimal
+Syntax: `x or y` `or(x, y)`
 
-Syntax: `hex(value)`
+    true or false
+    false or false
+    0 or 4
 
-    hex(240)
+Also see: [not](#not), [and](#and), [xor](#xor)
 
-Also see: [bin](#bin), [oct](#oct)
+#### xor
+Logical exclusive or, xor. Test whether one and only one value is defined with a nonzero/nonempty value.
 
-#### isInteger
-Test whether a value is an integer number.
+Syntax: `x xor y` `xor(x, y)`
 
-Syntax: `isInteger(x)`
+    true xor false
+    false xor false
+    true xor true
+    0 xor 4
 
-    isInteger(2)
-    isInteger(3.5)
-    isInteger([3, 0.5, -2])
-
-Also see: [isNegative](#isnegative), [isNumeric](#isnumeric), [isPositive](#ispositive), [isZero](#iszero)
-
-#### isNaN
-Test whether a value is NaN (not a number)
-
-Syntax: `isNaN(x)`
-
-    isNaN(2)
-    isNaN(0 / 0)
-    isNaN(NaN)
-    isNaN(Infinity)
-
-Also see: [isNegative](#isnegative), [isNumeric](#isnumeric), [isPositive](#ispositive), [isZero](#iszero)
-
-#### isNegative
-Test whether a value is negative: smaller than zero.
-
-Syntax: `isNegative(x)`
-
-    isNegative(2)
-    isNegative(0)
-    isNegative(-4)
-    isNegative([3, 0.5, -2])
-
-Also see: [isInteger](#isinteger), [isNumeric](#isnumeric), [isPositive](#ispositive), [isZero](#iszero)
-
-#### isNumeric
-Test whether a value is a numeric value. Returns true when the input is a number, BigNumber, Fraction, or boolean.
-
-Syntax: `isNumeric(x)`
-
-    isNumeric(2)
-    isNumeric("2")
-    hasNumericValue("2")
-    isNumeric(0)
-    isNumeric(bignumber(500))
-    isNumeric(fraction(0.125))
-    isNumeric(2 + 3i)
-    isNumeric([2.3, "foo", false])
-
-Also see: [isInteger](#isinteger), [isZero](#iszero), [isNegative](#isnegative), [isPositive](#ispositive), [isNaN](#isnan), [hasNumericValue](#hasnumericvalue)
-
-#### isPositive
-Test whether a value is positive: larger than zero.
-
-Syntax: `isPositive(x)`
-
-    isPositive(2)
-    isPositive(0)
-    isPositive(-4)
-    isPositive([3, 0.5, -2])
-
-Also see: [isInteger](#isinteger), [isNumeric](#isnumeric), [isNegative](#isnegative), [isZero](#iszero)
-
-#### isPrime
-Test whether a value is prime: has no divisors other than itself and one.
-
-Syntax: `isPrime(x)`
-
-    isPrime(3)
-    isPrime(-2)
-    isPrime([2, 17, 100])
-
-Also see: [isInteger](#isinteger), [isNumeric](#isnumeric), [isNegative](#isnegative), [isZero](#iszero)
-
-#### isZero
-Test whether a value is zero.
-
-Syntax: `isZero(x)`
-
-    isZero(2)
-    isZero(0)
-    isZero(-4)
-    isZero([3, 0, -2, 0])
-
-Also see: [isInteger](#isinteger), [isNumeric](#isnumeric), [isNegative](#isnegative), [isPositive](#ispositive)
-
-#### numeric
-Convert a numeric input to a specific numeric type: number, BigNumber, or Fraction.
-
-Syntax: `numeric(x)`
-
-    numeric("4")
-    numeric("4", "number")
-    numeric("4", "BigNumber")
-    numeric("4", "Fraction")
-    numeric(4, "Fraction")
-    numeric(fraction(2, 5), "number")
-
-Also see: [number](#number), [fraction](#fraction), [bignumber](#bignumber), [string](#string), [format](#format)
-
-#### oct
-Format a number as octal
-
-Syntax: `oct(value)`
-
-    oct(56)
-
-Also see: [bin](#bin), [hex](#hex)
-
-#### print
-Interpolate values into a string template.
-
-Syntax: `print(template, values)` `print(template, values, precision)`
-
-    print("Lucy is $age years old", {age: 5})
-    print("The value of pi is $pi", {pi: pi}, 3)
-    print("Hello, $user.name!", {user: {name: "John"}})
-    print("Values: $0, $1, $2", [6, 9, 4])
-
-Also see: [format](#format)
-
-#### typeOf
-Get the type of a variable.
-
-Syntax: `typeOf(x)`
-
-    typeOf(3.5)
-    typeOf(2 - 4i)
-    typeOf(45 deg)
-    typeOf("hello world")
-
-Also see: [getMatrixDataType](#getmatrixdatatype)
-
-### Bitwise
-#### bitAnd
-Bitwise AND operation. Performs the logical AND operation on each pair of the corresponding bits of the two given values by multiplying them. If both bits in the compared position are 1, the bit in the resulting binary representation is 1, otherwise, the result is 0
-
-Syntax: `x & y` `bitAnd(x, y)`
-
-    5 & 3
-    bitAnd(53, 131)
-    [1, 12, 31] & 42
-
-Also see: [bitNot](#bitnot), [bitOr](#bitor), [bitXor](#bitxor), [leftShift](#leftshift), [rightArithShift](#rightarithshift), [rightLogShift](#rightlogshift)
-
-#### bitNot
-Bitwise NOT operation. Performs a logical negation on each bit of the given value. Bits that are 0 become 1, and those that are 1 become 0.
-
-Syntax: `~x` `bitNot(x)`
-
-    ~1
-    ~2
-    bitNot([2, -3, 4])
-
-Also see: [bitAnd](#bitand), [bitOr](#bitor), [bitXor](#bitxor), [leftShift](#leftshift), [rightArithShift](#rightarithshift), [rightLogShift](#rightlogshift)
-
-#### bitOr
-Bitwise OR operation. Performs the logical inclusive OR operation on each pair of corresponding bits of the two given values. The result in each position is 1 if the first bit is 1 or the second bit is 1 or both bits are 1, otherwise, the result is 0.
-
-Syntax: `x | y` `bitOr(x, y)`
-
-    5 | 3
-    bitOr([1, 2, 3], 4)
-
-Also see: [bitAnd](#bitand), [bitNot](#bitnot), [bitXor](#bitxor), [leftShift](#leftshift), [rightArithShift](#rightarithshift), [rightLogShift](#rightlogshift)
-
-#### bitXor
-Bitwise XOR operation, exclusive OR. Performs the logical exclusive OR operation on each pair of corresponding bits of the two given values. The result in each position is 1 if only the first bit is 1 or only the second bit is 1, but will be 0 if both are 0 or both are 1.
-
-Syntax: `bitXor(x, y)`
-
-    bitOr(1, 2)
-    bitXor([2, 3, 4], 4)
-
-Also see: [bitAnd](#bitand), [bitNot](#bitnot), [bitOr](#bitor), [leftShift](#leftshift), [rightArithShift](#rightarithshift), [rightLogShift](#rightlogshift)
-
-#### leftShift
-Bitwise left logical shift of a value x by y number of bits.
-
-Syntax: `x << y` `leftShift(x, y)`
-
-    4 << 1
-    8 >> 1
-
-Also see: [bitAnd](#bitand), [bitNot](#bitnot), [bitOr](#bitor), [bitXor](#bitxor), [rightArithShift](#rightarithshift), [rightLogShift](#rightlogshift)
-
-#### rightArithShift
-Bitwise right arithmetic shift of a value x by y number of bits.
-
-Syntax: `x >> y` `rightArithShift(x, y)`
-
-    8 >> 1
-    4 << 1
-    -12 >> 2
-
-Also see: [bitAnd](#bitand), [bitNot](#bitnot), [bitOr](#bitor), [bitXor](#bitxor), [leftShift](#leftshift), [rightLogShift](#rightlogshift)
-
-#### rightLogShift
-Bitwise right logical shift of a value x by y number of bits.
-
-Syntax: `x >>> y` `rightLogShift(x, y)`
-
-    8 >>> 1
-    4 << 1
-    -12 >>> 2
-
-Also see: [bitAnd](#bitand), [bitNot](#bitnot), [bitOr](#bitor), [bitXor](#bitxor), [leftShift](#leftshift), [rightArithShift](#rightarithshift)
+Also see: [not](#not), [and](#and), [or](#or)
 
 ### Matrix
 #### column
@@ -1687,6 +1506,154 @@ Syntax: `zeros(m)` `zeros(m, n)` `zeros(m, n, p, ...)` `zeros([m])` `zeros([m, n
 
 Also see: [concat](#concat), [det](#det), [diag](#diag), [identity](#identity), [inv](#inv), [ones](#ones), [range](#range), [size](#size), [squeeze](#squeeze), [subset](#subset), [trace](#trace), [transpose](#transpose)
 
+### Numeric
+#### solveODE
+Numerical Integration of Ordinary Differential Equations.
+
+Syntax: `solveODE(func, tspan, y0)` `solveODE(func, tspan, y0, options)`
+
+    f(t,y) = y
+    tspan = [0, 4]
+    solveODE(f, tspan, 1)
+    solveODE(f, tspan, [1, 2])
+    solveODE(f, tspan, 1, { method:"RK23", maxStep:0.1 })
+
+Also see: [derivative](#derivative), [simplifyCore](#simplifycore)
+
+### Operators
+#### add
+Add two values.
+
+Syntax: `x + y` `add(x, y)`
+
+    a = 2.1 + 3.6
+    a - 3.6
+    3 + 2i
+    3 cm + 2 inch
+    "2.3" + "4"
+
+Also see: [subtract](#subtract)
+
+#### divide
+Divide two values.
+
+Syntax: `x / y` `divide(x, y)`
+
+    a = 2 / 3
+    a * 3
+    4.5 / 2
+    3 + 4 / 2
+    (3 + 4) / 2
+    18 km / 4.5
+
+Also see: [multiply](#multiply)
+
+#### dotDivide
+Divide two values element wise.
+
+Syntax: `x ./ y` `dotDivide(x, y)`
+
+    a = [1, 2, 3; 4, 5, 6]
+    b = [2, 1, 1; 3, 2, 5]
+    a ./ b
+
+Also see: [multiply](#multiply), [dotMultiply](#dotmultiply), [divide](#divide)
+
+#### dotMultiply
+Multiply two values element wise.
+
+Syntax: `x .* y` `dotMultiply(x, y)`
+
+    a = [1, 2, 3; 4, 5, 6]
+    b = [2, 1, 1; 3, 2, 5]
+    a .* b
+
+Also see: [multiply](#multiply), [divide](#divide), [dotDivide](#dotdivide)
+
+#### dotPow
+Calculates the power of x to y element wise.
+
+Syntax: `x .^ y` `dotPow(x, y)`
+
+    a = [1, 2, 3; 4, 5, 6]
+    a .^ 2
+
+Also see: [pow](#pow)
+
+#### mod
+Calculates the modulus, the remainder of an integer division.
+
+Syntax: `x % y` `x mod y` `mod(x, y)`
+
+    7 % 3
+    11 % 2
+    10 mod 4
+    isOdd(x) = x % 2
+    isOdd(2)
+    isOdd(3)
+
+Also see: [divide](#divide)
+
+#### multiply
+multiply two values.
+
+Syntax: `x * y` `multiply(x, y)`
+
+    a = 2.1 * 3.4
+    a / 3.4
+    2 * 3 + 4
+    2 * (3 + 4)
+    3 * 2.1 km
+
+Also see: [divide](#divide)
+
+#### pow
+Calculates the power of x to y, x^y.
+
+Syntax: `x ^ y` `pow(x, y)`
+
+    2^3
+    2*2*2
+    1 + e ^ (pi * i)
+    pow([[1, 2], [4, 3]], 2)
+    pow([[1, 2], [4, 3]], -1)
+
+Also see: [multiply](#multiply), [nthRoot](#nthroot), [nthRoots](#nthroots), [sqrt](#sqrt)
+
+#### subtract
+subtract two values.
+
+Syntax: `x - y` `subtract(x, y)`
+
+    a = 5.3 - 2
+    a + 2
+    2/3 - 1/6
+    2 * 3 - 3
+    2.1 km - 500m
+
+Also see: [add](#add)
+
+#### unaryMinus
+Inverse the sign of a value. Converts booleans and strings to numbers.
+
+Syntax: `-x` `unaryMinus(x)`
+
+    -4.5
+    -(-5.6)
+    -"22"
+
+Also see: [add](#add), [subtract](#subtract), [unaryPlus](#unaryplus)
+
+#### unaryPlus
+Converts booleans and strings to numbers.
+
+Syntax: `+x` `unaryPlus(x)`
+
+    +true
+    +"2"
+
+Also see: [add](#add), [subtract](#subtract), [unaryMinus](#unaryminus)
+
 ### Probability
 #### combinations
 Compute the number of combinations of n items taken k at a time
@@ -1957,6 +1924,133 @@ Syntax: `x != y` `unequal(x, y)`
 
 Also see: [equal](#equal), [smaller](#smaller), [larger](#larger), [smallerEq](#smallereq), [largerEq](#largereq), [compare](#compare), [deepEqual](#deepequal)
 
+### Set
+#### setCartesian
+Create the cartesian product of two (multi)sets. Multi-dimension arrays will be converted to single-dimension arrays and the values will be sorted in ascending order before the operation.
+
+Syntax: `setCartesian(set1, set2)`
+
+    setCartesian([1, 2], [3, 4])
+
+Also see: [setUnion](#setunion), [setIntersect](#setintersect), [setDifference](#setdifference), [setPowerset](#setpowerset)
+
+#### setDifference
+Create the difference of two (multi)sets: every element of set1, that is not the element of set2. Multi-dimension arrays will be converted to single-dimension arrays before the operation.
+
+Syntax: `setDifference(set1, set2)`
+
+    setDifference([1, 2, 3, 4], [3, 4, 5, 6])
+    setDifference([[1, 2], [3, 4]], [[3, 4], [5, 6]])
+
+Also see: [setUnion](#setunion), [setIntersect](#setintersect), [setSymDifference](#setsymdifference)
+
+#### setDistinct
+Collect the distinct elements of a multiset. A multi-dimension array will be converted to a single-dimension array before the operation.
+
+Syntax: `setDistinct(set)`
+
+    setDistinct([1, 1, 1, 2, 2, 3])
+
+Also see: [setMultiplicity](#setmultiplicity)
+
+#### setIntersect
+Create the intersection of two (multi)sets. Multi-dimension arrays will be converted to single-dimension arrays before the operation.
+
+Syntax: `setIntersect(set1, set2)`
+
+    setIntersect([1, 2, 3, 4], [3, 4, 5, 6])
+    setIntersect([[1, 2], [3, 4]], [[3, 4], [5, 6]])
+
+Also see: [setUnion](#setunion), [setDifference](#setdifference)
+
+#### setIsSubset
+Check whether a (multi)set is a subset of another (multi)set: every element of set1 is the element of set2. Multi-dimension arrays will be converted to single-dimension arrays before the operation.
+
+Syntax: `setIsSubset(set1, set2)`
+
+    setIsSubset([1, 2], [3, 4, 5, 6])
+    setIsSubset([3, 4], [3, 4, 5, 6])
+
+Also see: [setUnion](#setunion), [setIntersect](#setintersect), [setDifference](#setdifference)
+
+#### setMultiplicity
+Count the multiplicity of an element in a multiset. A multi-dimension array will be converted to a single-dimension array before the operation.
+
+Syntax: `setMultiplicity(element, set)`
+
+    setMultiplicity(1, [1, 2, 2, 4])
+    setMultiplicity(2, [1, 2, 2, 4])
+
+Also see: [setDistinct](#setdistinct), [setSize](#setsize)
+
+#### setPowerset
+Create the powerset of a (multi)set: the powerset contains very possible subsets of a (multi)set. A multi-dimension array will be converted to a single-dimension array before the operation.
+
+Syntax: `setPowerset(set)`
+
+    setPowerset([1, 2, 3])
+
+Also see: [setCartesian](#setcartesian)
+
+#### setSize
+Count the number of elements of a (multi)set. When the second parameter "unique" is true, count only the unique values. A multi-dimension array will be converted to a single-dimension array before the operation.
+
+Syntax: `setSize(set)` `setSize(set, unique)`
+
+    setSize([1, 2, 2, 4])
+    setSize([1, 2, 2, 4], true)
+
+Also see: [setUnion](#setunion), [setIntersect](#setintersect), [setDifference](#setdifference)
+
+#### setSymDifference
+Create the symmetric difference of two (multi)sets. Multi-dimension arrays will be converted to single-dimension arrays before the operation.
+
+Syntax: `setSymDifference(set1, set2)`
+
+    setSymDifference([1, 2, 3, 4], [3, 4, 5, 6])
+    setSymDifference([[1, 2], [3, 4]], [[3, 4], [5, 6]])
+
+Also see: [setUnion](#setunion), [setIntersect](#setintersect), [setDifference](#setdifference)
+
+#### setUnion
+Create the union of two (multi)sets. Multi-dimension arrays will be converted to single-dimension arrays before the operation.
+
+Syntax: `setUnion(set1, set2)`
+
+    setUnion([1, 2, 3, 4], [3, 4, 5, 6])
+    setUnion([[1, 2], [3, 4]], [[3, 4], [5, 6]])
+
+Also see: [setIntersect](#setintersect), [setDifference](#setdifference)
+
+### Signal
+#### freqz
+Calculates the frequency response of a filter given its numerator and denominator coefficients.
+
+Syntax: `freqz(b, a)` `freqz(b, a, w)`
+
+    freqz([1, 2], [1, 2, 3])
+    freqz([1, 2], [1, 2, 3], [0, 1])
+    freqz([1, 2], [1, 2, 3], 512)
+
+#### zpk2tf
+Compute the transfer function of a zero-pole-gain model.
+
+Syntax: `zpk2tf(z, p, k)`
+
+    zpk2tf([1, 2], [-1, -2], 1)
+    zpk2tf([1, 2], [-1, -2])
+    zpk2tf([1 - 3i, 2 + 2i], [-1, -2])
+
+### Special
+#### erf
+Compute the erf function of a value using a rational Chebyshev approximations for different intervals of x
+
+Syntax: `erf(x)`
+
+    erf(0.2)
+    erf(-0.5)
+    erf(4)
+
 ### Statistics
 #### cumsum
 Compute the cumulative sum of all values.
@@ -2108,436 +2202,263 @@ Syntax: `variance(a, b, c, ...)` `variance(A)` `variance(A, dimension)` `varianc
 
 Also see: [max](#max), [mean](#mean), [min](#min), [median](#median), [min](#min), [prod](#prod), [std](#std), [sum](#sum)
 
-### Algebra
-#### derivative
-Takes the derivative of an expression expressed in parser Nodes. The derivative will be taken over the supplied variable in the second parameter. If there are multiple variables in the expression, it will return a partial derivative.
+### Trigonometry
+#### acos
+Compute the inverse cosine of a value in radians.
 
-Syntax: `derivative(expr, variable)` `derivative(expr, variable, {simplify: boolean})`
+Syntax: `acos(x)`
 
-    derivative("2x^3", "x")
-    derivative("2x^3", "x", {simplify: false})
-    derivative("2x^2 + 3x + 4", "x")
-    derivative("sin(2x)", "x")
-    f = parse("x^2 + x")
-    x = parse("x")
-    df = derivative(f, x)
-    df.evaluate({x: 3})
+    acos(0.5)
+    acos(cos(2.3))
 
-Also see: [simplify](#simplify), [parse](#parse), [evaluate](#evaluate)
+Also see: [cos](#cos), [atan](#atan), [asin](#asin)
 
-#### leafCount
-Computes the number of leaves in the parse tree of the given expression
+#### acosh
+Calculate the hyperbolic arccos of a value, defined as `acosh(x) = ln(sqrt(x^2 - 1) + x)`.
 
-Syntax: `leafCount(expr)`
+Syntax: `acosh(x)`
 
-    leafCount("e^(i*pi)-1")
-    leafCount(parse("{a: 22/7, b: 10^(1/2)}"))
+    acosh(1.5)
 
-Also see: [simplify](#simplify)
+Also see: [cosh](#cosh), [asinh](#asinh), [atanh](#atanh)
 
-#### lsolve
-Finds one solution of the linear system L * x = b where L is an [n x n] lower triangular matrix and b is a [n] column vector.
+#### acot
+Calculate the inverse cotangent of a value.
 
-Syntax: `x=lsolve(L, b)`
+Syntax: `acot(x)`
 
-    a = [-2, 3; 2, 1]
-    b = [11, 9]
-    x = lsolve(a, b)
+    acot(0.5)
+    acot(cot(0.5))
+    acot(2)
 
-Also see: [lsolveAll](#lsolveall), [lup](#lup), [lusolve](#lusolve), [usolve](#usolve), [matrix](#matrix), [sparse](#sparse)
+Also see: [cot](#cot), [atan](#atan)
 
-#### lsolveAll
-Finds all solutions of the linear system L * x = b where L is an [n x n] lower triangular matrix and b is a [n] column vector.
+#### acoth
+Calculate the hyperbolic arccotangent of a value, defined as `acoth(x) = (ln((x+1)/x) + ln(x/(x-1))) / 2`.
 
-Syntax: `x=lsolveAll(L, b)`
+Syntax: `acoth(x)`
 
-    a = [-2, 3; 2, 1]
-    b = [11, 9]
-    x = lsolve(a, b)
+    acoth(2)
+    acoth(0.5)
 
-Also see: [lsolve](#lsolve), [lup](#lup), [lusolve](#lusolve), [usolve](#usolve), [matrix](#matrix), [sparse](#sparse)
+Also see: [acsch](#acsch), [asech](#asech)
 
-#### lup
-Calculate the Matrix LU decomposition with partial pivoting. Matrix A is decomposed in three matrices (L, U, P) where P * A = L * U
+#### acsc
+Calculate the inverse cotangent of a value.
 
-Syntax: `lup(m)`
+Syntax: `acsc(x)`
 
-    lup([[2, 1], [1, 4]])
-    lup(matrix([[2, 1], [1, 4]]))
-    lup(sparse([[2, 1], [1, 4]]))
+    acsc(2)
+    acsc(csc(0.5))
+    acsc(0.5)
 
-Also see: [lusolve](#lusolve), [lsolve](#lsolve), [usolve](#usolve), [matrix](#matrix), [sparse](#sparse), [slu](#slu), [qr](#qr)
+Also see: [csc](#csc), [asin](#asin), [asec](#asec)
 
-#### lusolve
-Solves the linear system A * x = b where A is an [n x n] matrix and b is a [n] column vector.
+#### acsch
+Calculate the hyperbolic arccosecant of a value, defined as `acsch(x) = ln(1/x + sqrt(1/x^2 + 1))`.
 
-Syntax: `x=lusolve(A, b)` `x=lusolve(lu, b)`
+Syntax: `acsch(x)`
 
-    a = [-2, 3; 2, 1]
-    b = [11, 9]
-    x = lusolve(a, b)
+    acsch(0.5)
 
-Also see: [lup](#lup), [slu](#slu), [lsolve](#lsolve), [usolve](#usolve), [matrix](#matrix), [sparse](#sparse)
+Also see: [asech](#asech), [acoth](#acoth)
 
-#### lyap
-Solves the Continuous-time Lyapunov equation AP+PA'+Q=0 for P
+#### asec
+Calculate the inverse secant of a value.
 
-Syntax: `lyap(A,Q)`
+Syntax: `asec(x)`
 
-    lyap([[-2, 0], [1, -4]], [[3, 1], [1, 3]])
-    A = [[-2, 0], [1, -4]]
-    Q = [[3, 1], [1, 3]]
-    lyap(A,Q)
+    asec(0.5)
+    asec(sec(0.5))
+    asec(2)
 
-Also see: [schur](#schur), [sylvester](#sylvester)
+Also see: [acos](#acos), [acot](#acot), [acsc](#acsc)
 
-#### polynomialRoot
-Finds the roots of a univariate polynomial given by its coefficients starting from constant, linear, and so on, increasing in degree.
+#### asech
+Calculate the inverse secant of a value.
 
-Syntax: `x=polynomialRoot(-6, 3)` `x=polynomialRoot(4, -4, 1)` `x=polynomialRoot(-8, 12, -6, 1)`
+Syntax: `asech(x)`
 
-    a = polynomialRoot(-6, 11, -6, 1)
+    asech(0.5)
 
-Also see: [cbrt](#cbrt), [sqrt](#sqrt)
+Also see: [acsch](#acsch), [acoth](#acoth)
 
-#### qr
-Calculates the Matrix QR decomposition. Matrix `A` is decomposed in two matrices (`Q`, `R`) where `Q` is an orthogonal matrix and `R` is an upper triangular matrix.
+#### asin
+Compute the inverse sine of a value in radians.
 
-Syntax: `qr(A)`
+Syntax: `asin(x)`
 
-    qr([[1, -1,  4], [1,  4, -2], [1,  4,  2], [1,  -1, 0]])
+    asin(0.5)
+    asin(sin(0.5))
 
-Also see: [lup](#lup), [slu](#slu), [matrix](#matrix)
+Also see: [sin](#sin), [acos](#acos), [atan](#atan)
 
-#### rationalize
-Transform a rationalizable expression in a rational fraction. If rational fraction is one variable polynomial then converts the numerator and denominator in canonical form, with decreasing exponents, returning the coefficients of numerator.
+#### asinh
+Calculate the hyperbolic arcsine of a value, defined as `asinh(x) = ln(x + sqrt(x^2 + 1))`.
 
-Syntax: `rationalize(expr)` `rationalize(expr, scope)` `rationalize(expr, scope, detailed)`
+Syntax: `asinh(x)`
 
-    rationalize("2x/y - y/(x+1)")
-    rationalize("2x/y - y/(x+1)", true)
+    asinh(0.5)
 
-Also see: [simplify](#simplify)
+Also see: [acosh](#acosh), [atanh](#atanh)
 
-#### resolve
-Recursively substitute variables in an expression tree.
+#### atan
+Compute the inverse tangent of a value in radians.
 
-Syntax: `resolve(node, scope)`
+Syntax: `atan(x)`
 
-    resolve(parse("1 + x"), { x: 7 })
-    resolve(parse("size(text)"), { text: "Hello World" })
-    resolve(parse("x + y"), { x: parse("3z") })
-    resolve(parse("3x"), { x: parse("y+z"), z: parse("w^y") })
+    atan(0.5)
+    atan(tan(0.5))
 
-Also see: [simplify](#simplify), [evaluate](#evaluate)
+Also see: [tan](#tan), [acos](#acos), [asin](#asin)
 
-#### schur
-Performs a real Schur decomposition of the real matrix A = UTU'
+#### atan2
+Computes the principal value of the arc tangent of y/x in radians.
 
-Syntax: `schur(A)`
+Syntax: `atan2(y, x)`
 
-    schur([[1, 0], [-4, 3]])
-    A = [[1, 0], [-4, 3]]
-    schur(A)
+    atan2(2, 2) / pi
+    angle = 60 deg in rad
+    x = cos(angle)
+    y = sin(angle)
+    atan2(y, x)
 
-Also see: [lyap](#lyap), [sylvester](#sylvester)
+Also see: [sin](#sin), [cos](#cos), [tan](#tan)
 
-#### simplify
-Simplify an expression tree.
+#### atanh
+Calculate the hyperbolic arctangent of a value, defined as `atanh(x) = ln((1 + x)/(1 - x)) / 2`.
 
-Syntax: `simplify(expr)` `simplify(expr, rules)`
+Syntax: `atanh(x)`
 
-    simplify("3 + 2 / 4")
-    simplify("2x + x")
-    f = parse("x * (x + 2 + x)")
-    simplified = simplify(f)
-    simplified.evaluate({x: 2})
+    atanh(0.5)
 
-Also see: [simplifyCore](#simplifycore), [derivative](#derivative), [evaluate](#evaluate), [parse](#parse), [rationalize](#rationalize), [resolve](#resolve)
+Also see: [acosh](#acosh), [asinh](#asinh)
 
-#### simplifyConstant
-Replace constant subexpressions of node with their values.
+#### cos
+Compute the cosine of x in radians.
 
-Syntax: `simplifyConstant(expr)` `simplifyConstant(expr, options)`
+Syntax: `cos(x)`
 
-    simplifyConstant("(3-3)*x")
-    simplifyConstant(parse("z-cos(tau/8)"))
+    cos(2)
+    cos(pi / 4) ^ 2
+    cos(180 deg)
+    cos(60 deg)
+    sin(0.2)^2 + cos(0.2)^2
 
-Also see: [simplify](#simplify), [simplifyCore](#simplifycore), [evaluate](#evaluate)
+Also see: [acos](#acos), [sin](#sin), [tan](#tan)
 
-#### simplifyCore
-Perform simple one-pass simplifications on an expression tree.
+#### cosh
+Compute the hyperbolic cosine of x in radians.
 
-Syntax: `simplifyCore(node)`
+Syntax: `cosh(x)`
 
-    simplifyCore(parse("0*x"))
-    simplifyCore(parse("(x+0)*2"))
+    cosh(0.5)
 
-Also see: [simplify](#simplify), [simplifyConstant](#simplifyconstant), [evaluate](#evaluate)
+Also see: [sinh](#sinh), [tanh](#tanh), [coth](#coth)
 
-#### slu
-Calculate the Matrix LU decomposition with full pivoting. Matrix A is decomposed in two matrices (L, U) and two permutation vectors (pinv, q) where P * A * Q = L * U
+#### cot
+Compute the cotangent of x in radians. Defined as 1/tan(x)
 
-Syntax: `slu(A, order, threshold)`
+Syntax: `cot(x)`
 
-    slu(sparse([4.5, 0, 3.2, 0; 3.1, 2.9, 0, 0.9; 0, 1.7, 3, 0; 3.5, 0.4, 0, 1]), 1, 0.001)
+    cot(2)
+    1 / tan(2)
 
-Also see: [lusolve](#lusolve), [lsolve](#lsolve), [usolve](#usolve), [matrix](#matrix), [sparse](#sparse), [lup](#lup), [qr](#qr)
+Also see: [sec](#sec), [csc](#csc), [tan](#tan)
 
-#### sylvester
-Solves the real-valued Sylvester equation AX+XB=C for X
+#### coth
+Compute the hyperbolic cotangent of x in radians.
 
-Syntax: `sylvester(A,B,C)`
+Syntax: `coth(x)`
 
-    sylvester([[-1, -2], [1, 1]], [[-2, 1], [-1, 2]], [[-3, 2], [3, 0]])
-    A = [[-1, -2], [1, 1]]; B = [[2, -1], [1, -2]]; C = [[-3, 2], [3, 0]]
-    sylvester(A, B, C)
+    coth(2)
+    1 / tanh(2)
 
-Also see: [schur](#schur), [lyap](#lyap)
+Also see: [sech](#sech), [csch](#csch), [tanh](#tanh)
 
-#### symbolicEqual
-Returns true if the difference of the expressions simplifies to 0
+#### csc
+Compute the cosecant of x in radians. Defined as 1/sin(x)
 
-Syntax: `symbolicEqual(expr1, expr2)` `symbolicEqual(expr1, expr2, options)`
+Syntax: `csc(x)`
 
-    symbolicEqual("x*y","y*x")
-    symbolicEqual("abs(x^2)", "x^2")
-    symbolicEqual("abs(x)", "x", {context: {abs: {trivial: true}}})
+    csc(2)
+    1 / sin(2)
 
-Also see: [simplify](#simplify), [evaluate](#evaluate)
+Also see: [sec](#sec), [cot](#cot), [sin](#sin)
 
-#### usolve
-Finds one solution of the linear system U * x = b where U is an [n x n] upper triangular matrix and b is a [n] column vector.
+#### csch
+Compute the hyperbolic cosecant of x in radians. Defined as 1/sinh(x)
 
-Syntax: `x=usolve(U, b)`
+Syntax: `csch(x)`
 
-    x=usolve(sparse([1, 1, 1, 1; 0, 1, 1, 1; 0, 0, 1, 1; 0, 0, 0, 1]), [1; 2; 3; 4])
+    csch(2)
+    1 / sinh(2)
 
-Also see: [usolveAll](#usolveall), [lup](#lup), [lusolve](#lusolve), [lsolve](#lsolve), [matrix](#matrix), [sparse](#sparse)
+Also see: [sech](#sech), [coth](#coth), [sinh](#sinh)
 
-#### usolveAll
-Finds all solutions of the linear system U * x = b where U is an [n x n] upper triangular matrix and b is a [n] column vector.
+#### sec
+Compute the secant of x in radians. Defined as 1/cos(x)
 
-Syntax: `x=usolve(U, b)`
+Syntax: `sec(x)`
 
-    x=usolve(sparse([1, 1, 1, 1; 0, 1, 1, 1; 0, 0, 1, 1; 0, 0, 0, 1]), [1; 2; 3; 4])
+    sec(2)
+    1 / cos(2)
 
-Also see: [usolve](#usolve), [lup](#lup), [lusolve](#lusolve), [lsolve](#lsolve), [matrix](#matrix), [sparse](#sparse)
+Also see: [cot](#cot), [csc](#csc), [cos](#cos)
 
-### Geometry
-#### distance
-Calculates the Euclidean distance between two points.
+#### sech
+Compute the hyperbolic secant of x in radians. Defined as 1/cosh(x)
 
-Syntax: `distance([x1, y1], [x2, y2])` `distance([[x1, y1], [x2, y2]])`
+Syntax: `sech(x)`
 
-    distance([0,0], [4,4])
-    distance([[0,0], [4,4]])
+    sech(2)
+    1 / cosh(2)
 
-#### intersect
-Computes the intersection point of lines and/or planes.
+Also see: [coth](#coth), [csch](#csch), [cosh](#cosh)
 
-Syntax: `intersect(expr1, expr2, expr3, expr4)` `intersect(expr1, expr2, expr3)`
+#### sin
+Compute the sine of x in radians.
 
-    intersect([0, 0], [10, 10], [10, 0], [0, 10])
-    intersect([1, 0, 1],  [4, -2, 2], [1, 1, 1, 6])
+Syntax: `sin(x)`
 
-### Constants
-#### e
-Euler's number, the base of the natural logarithm. Approximately equal to 2.71828
+    sin(2)
+    sin(pi / 4) ^ 2
+    sin(90 deg)
+    sin(30 deg)
+    sin(0.2)^2 + cos(0.2)^2
 
-Syntax: `e`
+Also see: [asin](#asin), [cos](#cos), [tan](#tan)
 
-    e
-    e ^ 2
-    exp(2)
-    log(e)
+#### sinh
+Compute the hyperbolic sine of x in radians.
 
-Also see: [exp](#exp)
+Syntax: `sinh(x)`
 
-#### false
-Boolean value false
+    sinh(0.5)
 
-Syntax: `false`
+Also see: [cosh](#cosh), [tanh](#tanh)
 
-    false
+#### tan
+Compute the tangent of x in radians.
 
-Also see: [true](#true)
+Syntax: `tan(x)`
 
-#### i
-Imaginary unit, defined as i*i=-1. A complex number is described as a + b*i, where a is the real part, and b is the imaginary part.
+    tan(0.5)
+    sin(0.5) / cos(0.5)
+    tan(pi / 4)
+    tan(45 deg)
 
-Syntax: `i`
+Also see: [atan](#atan), [sin](#sin), [cos](#cos)
 
-    i
-    i * i
-    sqrt(-1)
+#### tanh
+Compute the hyperbolic tangent of x in radians.
 
-#### Infinity
-Infinity, a number which is larger than the maximum number that can be handled by a floating point number.
+Syntax: `tanh(x)`
 
-Syntax: `Infinity`
+    tanh(0.5)
+    sinh(0.5) / cosh(0.5)
 
-    Infinity
-    1 / 0
-
-#### LN10
-Returns the natural logarithm of 10, approximately equal to 2.302
-
-Syntax: `LN10`
-
-    LN10
-    log(10)
-
-#### LN2
-Returns the natural logarithm of 2, approximately equal to 0.693
-
-Syntax: `LN2`
-
-    LN2
-    log(2)
-
-#### LOG10E
-Returns the base-10 logarithm of E, approximately equal to 0.434
-
-Syntax: `LOG10E`
-
-    LOG10E
-    log(e, 10)
-
-#### LOG2E
-Returns the base-2 logarithm of E, approximately equal to 1.442
-
-Syntax: `LOG2E`
-
-    LOG2E
-    log(e, 2)
-
-#### NaN
-Not a number
-
-Syntax: `NaN`
-
-    NaN
-    0 / 0
-
-#### null
-Value null
-
-Syntax: `null`
-
-    null
-
-Also see: [true](#true), [false](#false)
-
-#### phi
-Phi is the golden ratio. Two quantities are in the golden ratio if their ratio is the same as the ratio of their sum to the larger of the two quantities. Phi is defined as `(1 + sqrt(5)) / 2` and is approximately 1.618034...
-
-Syntax: `phi`
-
-    phi
-
-#### pi
-The number pi is a mathematical constant that is the ratio of a circle's circumference to its diameter, and is approximately equal to 3.14159
-
-Syntax: `pi`
-
-    pi
-    sin(pi/2)
-
-Also see: [tau](#tau)
-
-#### SQRT1_2
-Returns the square root of 1/2, approximately equal to 0.707
-
-Syntax: `SQRT1_2`
-
-    SQRT1_2
-    sqrt(1/2)
-
-#### SQRT2
-Returns the square root of 2, approximately equal to 1.414
-
-Syntax: `SQRT2`
-
-    SQRT2
-    sqrt(2)
-
-#### tau
-Tau is the ratio constant of a circle's circumference to radius, equal to 2 * pi, approximately 6.2832.
-
-Syntax: `tau`
-
-    tau
-    2 * pi
-
-Also see: [pi](#pi)
-
-#### true
-Boolean value true
-
-Syntax: `true`
-
-    true
-
-Also see: [false](#false)
-
-#### e
-Euler's number, the base of the natural logarithm. Approximately equal to 2.71828
-
-Syntax: `e`
-
-    e
-    e ^ 2
-    exp(2)
-    log(e)
-
-Also see: [exp](#exp)
-
-#### pi
-The number pi is a mathematical constant that is the ratio of a circle's circumference to its diameter, and is approximately equal to 3.14159
-
-Syntax: `pi`
-
-    pi
-    sin(pi/2)
-
-Also see: [tau](#tau)
-
-#### version
-A string with the version number of math.js
-
-Syntax: `version`
-
-    version
-
-### Special
-#### erf
-Compute the erf function of a value using a rational Chebyshev approximations for different intervals of x
-
-Syntax: `erf(x)`
-
-    erf(0.2)
-    erf(-0.5)
-    erf(4)
-
-### Signal
-#### freqz
-Calculates the frequency response of a filter given its numerator and denominator coefficients.
-
-Syntax: `freqz(b, a)` `freqz(b, a, w)`
-
-    freqz([1, 2], [1, 2, 3])
-    freqz([1, 2], [1, 2, 3], [0, 1])
-    freqz([1, 2], [1, 2, 3], 512)
-
-#### zpk2tf
-Compute the transfer function of a zero-pole-gain model.
-
-Syntax: `zpk2tf(z, p, k)`
-
-    zpk2tf([1, 2], [-1, -2], 1)
-    zpk2tf([1, 2], [-1, -2])
-    zpk2tf([1 - 3i, 2 + 2i], [-1, -2])
+Also see: [sinh](#sinh), [cosh](#cosh)
 
 ### Type
 #### range
@@ -2556,118 +2477,6 @@ Syntax: `start:end` `start:step:end` `range(start, end)` `range(start, end, step
 
 Also see: [concat](#concat), [det](#det), [diag](#diag), [identity](#identity), [inv](#inv), [ones](#ones), [size](#size), [squeeze](#squeeze), [subset](#subset), [trace](#trace), [transpose](#transpose), [zeros](#zeros)
 
-### Set
-#### setCartesian
-Create the cartesian product of two (multi)sets. Multi-dimension arrays will be converted to single-dimension arrays and the values will be sorted in ascending order before the operation.
-
-Syntax: `setCartesian(set1, set2)`
-
-    setCartesian([1, 2], [3, 4])
-
-Also see: [setUnion](#setunion), [setIntersect](#setintersect), [setDifference](#setdifference), [setPowerset](#setpowerset)
-
-#### setDifference
-Create the difference of two (multi)sets: every element of set1, that is not the element of set2. Multi-dimension arrays will be converted to single-dimension arrays before the operation.
-
-Syntax: `setDifference(set1, set2)`
-
-    setDifference([1, 2, 3, 4], [3, 4, 5, 6])
-    setDifference([[1, 2], [3, 4]], [[3, 4], [5, 6]])
-
-Also see: [setUnion](#setunion), [setIntersect](#setintersect), [setSymDifference](#setsymdifference)
-
-#### setDistinct
-Collect the distinct elements of a multiset. A multi-dimension array will be converted to a single-dimension array before the operation.
-
-Syntax: `setDistinct(set)`
-
-    setDistinct([1, 1, 1, 2, 2, 3])
-
-Also see: [setMultiplicity](#setmultiplicity)
-
-#### setIntersect
-Create the intersection of two (multi)sets. Multi-dimension arrays will be converted to single-dimension arrays before the operation.
-
-Syntax: `setIntersect(set1, set2)`
-
-    setIntersect([1, 2, 3, 4], [3, 4, 5, 6])
-    setIntersect([[1, 2], [3, 4]], [[3, 4], [5, 6]])
-
-Also see: [setUnion](#setunion), [setDifference](#setdifference)
-
-#### setIsSubset
-Check whether a (multi)set is a subset of another (multi)set: every element of set1 is the element of set2. Multi-dimension arrays will be converted to single-dimension arrays before the operation.
-
-Syntax: `setIsSubset(set1, set2)`
-
-    setIsSubset([1, 2], [3, 4, 5, 6])
-    setIsSubset([3, 4], [3, 4, 5, 6])
-
-Also see: [setUnion](#setunion), [setIntersect](#setintersect), [setDifference](#setdifference)
-
-#### setMultiplicity
-Count the multiplicity of an element in a multiset. A multi-dimension array will be converted to a single-dimension array before the operation.
-
-Syntax: `setMultiplicity(element, set)`
-
-    setMultiplicity(1, [1, 2, 2, 4])
-    setMultiplicity(2, [1, 2, 2, 4])
-
-Also see: [setDistinct](#setdistinct), [setSize](#setsize)
-
-#### setPowerset
-Create the powerset of a (multi)set: the powerset contains very possible subsets of a (multi)set. A multi-dimension array will be converted to a single-dimension array before the operation.
-
-Syntax: `setPowerset(set)`
-
-    setPowerset([1, 2, 3])
-
-Also see: [setCartesian](#setcartesian)
-
-#### setSize
-Count the number of elements of a (multi)set. When the second parameter "unique" is true, count only the unique values. A multi-dimension array will be converted to a single-dimension array before the operation.
-
-Syntax: `setSize(set)` `setSize(set, unique)`
-
-    setSize([1, 2, 2, 4])
-    setSize([1, 2, 2, 4], true)
-
-Also see: [setUnion](#setunion), [setIntersect](#setintersect), [setDifference](#setdifference)
-
-#### setSymDifference
-Create the symmetric difference of two (multi)sets. Multi-dimension arrays will be converted to single-dimension arrays before the operation.
-
-Syntax: `setSymDifference(set1, set2)`
-
-    setSymDifference([1, 2, 3, 4], [3, 4, 5, 6])
-    setSymDifference([[1, 2], [3, 4]], [[3, 4], [5, 6]])
-
-Also see: [setUnion](#setunion), [setIntersect](#setintersect), [setDifference](#setdifference)
-
-#### setUnion
-Create the union of two (multi)sets. Multi-dimension arrays will be converted to single-dimension arrays before the operation.
-
-Syntax: `setUnion(set1, set2)`
-
-    setUnion([1, 2, 3, 4], [3, 4, 5, 6])
-    setUnion([[1, 2], [3, 4]], [[3, 4], [5, 6]])
-
-Also see: [setIntersect](#setintersect), [setDifference](#setdifference)
-
-### Numeric
-#### solveODE
-Numerical Integration of Ordinary Differential Equations.
-
-Syntax: `solveODE(func, tspan, y0)` `solveODE(func, tspan, y0, options)`
-
-    f(t,y) = y
-    tspan = [0, 4]
-    solveODE(f, tspan, 1)
-    solveODE(f, tspan, [1, 2])
-    solveODE(f, tspan, 1, { method:"RK23", maxStep:0.1 })
-
-Also see: [derivative](#derivative), [simplifyCore](#simplifycore)
-
 ### Units
 #### to
 Change the unit of a value.
@@ -2677,6 +2486,197 @@ Syntax: `x to unit` `to(x, unit)`
     5 inch to cm
     3.2kg to g
     16 bytes in bits
+
+### Utils
+#### bin
+Format a number as binary
+
+Syntax: `bin(value)`
+
+    bin(2)
+
+Also see: [oct](#oct), [hex](#hex)
+
+#### clone
+Clone a variable. Creates a copy of primitive variables,and a deep copy of matrices
+
+Syntax: `clone(x)`
+
+    clone(3.5)
+    clone(2 - 4i)
+    clone(45 deg)
+    clone([1, 2; 3, 4])
+    clone("hello world")
+
+#### format
+Format a value of any type as string.
+
+Syntax: `format(value)` `format(value, precision)`
+
+    format(2.3)
+    format(3 - 4i)
+    format([])
+    format(pi, 3)
+
+Also see: [print](#print)
+
+#### hasNumericValue
+Test whether a value is an numeric value. In case of a string, true is returned if the string contains a numeric value.
+
+Syntax: `hasNumericValue(x)`
+
+    hasNumericValue(2)
+    hasNumericValue("2")
+    isNumeric("2")
+    hasNumericValue(0)
+    hasNumericValue(bignumber(500))
+    hasNumericValue(fraction(0.125))
+    hasNumericValue(2 + 3i)
+    hasNumericValue([2.3, "foo", false])
+
+Also see: [isInteger](#isinteger), [isZero](#iszero), [isNegative](#isnegative), [isPositive](#ispositive), [isNaN](#isnan), [isNumeric](#isnumeric)
+
+#### hex
+Format a number as hexadecimal
+
+Syntax: `hex(value)`
+
+    hex(240)
+
+Also see: [bin](#bin), [oct](#oct)
+
+#### isInteger
+Test whether a value is an integer number.
+
+Syntax: `isInteger(x)`
+
+    isInteger(2)
+    isInteger(3.5)
+    isInteger([3, 0.5, -2])
+
+Also see: [isNegative](#isnegative), [isNumeric](#isnumeric), [isPositive](#ispositive), [isZero](#iszero)
+
+#### isNaN
+Test whether a value is NaN (not a number)
+
+Syntax: `isNaN(x)`
+
+    isNaN(2)
+    isNaN(0 / 0)
+    isNaN(NaN)
+    isNaN(Infinity)
+
+Also see: [isNegative](#isnegative), [isNumeric](#isnumeric), [isPositive](#ispositive), [isZero](#iszero)
+
+#### isNegative
+Test whether a value is negative: smaller than zero.
+
+Syntax: `isNegative(x)`
+
+    isNegative(2)
+    isNegative(0)
+    isNegative(-4)
+    isNegative([3, 0.5, -2])
+
+Also see: [isInteger](#isinteger), [isNumeric](#isnumeric), [isPositive](#ispositive), [isZero](#iszero)
+
+#### isNumeric
+Test whether a value is a numeric value. Returns true when the input is a number, BigNumber, Fraction, or boolean.
+
+Syntax: `isNumeric(x)`
+
+    isNumeric(2)
+    isNumeric("2")
+    hasNumericValue("2")
+    isNumeric(0)
+    isNumeric(bignumber(500))
+    isNumeric(fraction(0.125))
+    isNumeric(2 + 3i)
+    isNumeric([2.3, "foo", false])
+
+Also see: [isInteger](#isinteger), [isZero](#iszero), [isNegative](#isnegative), [isPositive](#ispositive), [isNaN](#isnan), [hasNumericValue](#hasnumericvalue)
+
+#### isPositive
+Test whether a value is positive: larger than zero.
+
+Syntax: `isPositive(x)`
+
+    isPositive(2)
+    isPositive(0)
+    isPositive(-4)
+    isPositive([3, 0.5, -2])
+
+Also see: [isInteger](#isinteger), [isNumeric](#isnumeric), [isNegative](#isnegative), [isZero](#iszero)
+
+#### isPrime
+Test whether a value is prime: has no divisors other than itself and one.
+
+Syntax: `isPrime(x)`
+
+    isPrime(3)
+    isPrime(-2)
+    isPrime([2, 17, 100])
+
+Also see: [isInteger](#isinteger), [isNumeric](#isnumeric), [isNegative](#isnegative), [isZero](#iszero)
+
+#### isZero
+Test whether a value is zero.
+
+Syntax: `isZero(x)`
+
+    isZero(2)
+    isZero(0)
+    isZero(-4)
+    isZero([3, 0, -2, 0])
+
+Also see: [isInteger](#isinteger), [isNumeric](#isnumeric), [isNegative](#isnegative), [isPositive](#ispositive)
+
+#### numeric
+Convert a numeric input to a specific numeric type: number, BigNumber, or Fraction.
+
+Syntax: `numeric(x)`
+
+    numeric("4")
+    numeric("4", "number")
+    numeric("4", "BigNumber")
+    numeric("4", "Fraction")
+    numeric(4, "Fraction")
+    numeric(fraction(2, 5), "number")
+
+Also see: [number](#number), [fraction](#fraction), [bignumber](#bignumber), [string](#string), [format](#format)
+
+#### oct
+Format a number as octal
+
+Syntax: `oct(value)`
+
+    oct(56)
+
+Also see: [bin](#bin), [hex](#hex)
+
+#### print
+Interpolate values into a string template.
+
+Syntax: `print(template, values)` `print(template, values, precision)`
+
+    print("Lucy is $age years old", {age: 5})
+    print("The value of pi is $pi", {pi: pi}, 3)
+    print("Hello, $user.name!", {user: {name: "John"}})
+    print("Values: $0, $1, $2", [6, 9, 4])
+
+Also see: [format](#format)
+
+#### typeOf
+Get the type of a variable.
+
+Syntax: `typeOf(x)`
+
+    typeOf(3.5)
+    typeOf(2 - 4i)
+    typeOf(45 deg)
+    typeOf("hello world")
+
+Also see: [getMatrixDataType](#getmatrixdatatype)
 
 ### Special constants
 #### Atomic mass constant
