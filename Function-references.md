@@ -793,105 +793,155 @@ Syntax: `re(x)`
 Also see: [im](#im), [conj](#conj), [abs](#abs), [arg](#arg)
 
 ### Other constants
-#### Atomic mass constant    atomicMass
+#### Atomic mass constant
+    atomicMass
 
-#### Avogadro's number    avogadro
+#### Avogadro's number
+    avogadro
 
-#### Borh magneton    bohrMagneton
+#### Borh magneton
+    bohrMagneton
 
-#### Borh radius    bohrRadius
+#### Borh radius
+    bohrRadius
 
-#### Boltzmann constant    boltzmann
+#### Boltzmann constant
+    boltzmann
 
-#### Classical electron radius    classicalElectronRadius
+#### Classical electron radius
+    classicalElectronRadius
 
-#### Conductance quantum    conductanceQuantum
+#### Conductance quantum
+    conductanceQuantum
 
-#### Coulomb's constant    coulomb
+#### Coulomb's constant
+    coulomb
 
-#### Deuteron Mass    deuteronMass
+#### Deuteron Mass
+    deuteronMass
 
-#### Efimov factor    efimovFactor
+#### Efimov factor
+    efimovFactor
 
-#### Electric constant (vacuum permeability)    electricConstant
+#### Electric constant (vacuum permeability)
+    electricConstant
 
-#### Electron mass    electronMass
+#### Electron mass
+    electronMass
 
-#### Elementary charge    elementaryCharge
+#### Elementary charge
+    elementaryCharge
 
-#### Faraday constant    faraday
+#### Faraday constant
+    faraday
 
-#### Fermi coupling constant    fermiCoupling
+#### Fermi coupling constant
+    fermiCoupling
 
-#### Fine-structure constant    fineStructure
+#### Fine-structure constant
+    fineStructure
 
-#### First radiation constant    firstRadiation
+#### First radiation constant
+    firstRadiation
 
-#### Gas constant    gasConstant
+#### Gas constant
+    gasConstant
 
-#### Newtonian constant of gravitation    gravitationConstant
+#### Newtonian constant of gravitation
+    gravitationConstant
 
-#### Standard acceleration of gravity (standard acceleration of free-fall on Earth)    gravity
+#### Standard acceleration of gravity (standard acceleration of free-fall on Earth)
+    gravity
 
-#### Hartree energy    hartreeEnergy
+#### Hartree energy
+    hartreeEnergy
 
-#### Inverse conductance quantum    inverseConductanceQuantum
+#### Inverse conductance quantum
+    inverseConductanceQuantum
 
-#### Von Klitzing constant    klitzing
+#### Von Klitzing constant
+    klitzing
 
-#### Loschmidt constant at T=273.15 K and p=101.325 kPa    loschmidt
+#### Loschmidt constant at T=273.15 K and p=101.325 kPa
+    loschmidt
 
-#### Magnetic constant (vacuum permeability)    magneticConstant
+#### Magnetic constant (vacuum permeability)
+    magneticConstant
 
-#### Magnetic flux quantum    magneticFluxQuantum
+#### Magnetic flux quantum
+    magneticFluxQuantum
 
-#### Molar mass constant    molarMass
+#### Molar mass constant
+    molarMass
 
-#### Molar mass constant of carbon-12    molarMassC12
+#### Molar mass constant of carbon-12
+    molarMassC12
 
-#### Molar Planck constant    molarPlanckConstant
+#### Molar Planck constant
+    molarPlanckConstant
 
-#### Molar volume of an ideal gas at T=273.15 K and p=101.325 kPa    molarVolume
+#### Molar volume of an ideal gas at T=273.15 K and p=101.325 kPa
+    molarVolume
 
-#### Neutron mass    neutronMass
+#### Neutron mass
+    neutronMass
 
-#### Nuclear magneton    nuclearMagneton
+#### Nuclear magneton
+    nuclearMagneton
 
-#### Planck charge    planckCharge
+#### Planck charge
+    planckCharge
 
-#### Planck constant    planckConstant
+#### Planck constant
+    planckConstant
 
-#### Planck length    planckLength
+#### Planck length
+    planckLength
 
-#### Planck mass    planckMass
+#### Planck mass
+    planckMass
 
-#### Planck temperature    planckTemperature
+#### Planck temperature
+    planckTemperature
 
-#### Planck time    planckTime
+#### Planck time
+    planckTime
 
-#### Proton mass    protonMass
+#### Proton mass
+    protonMass
 
-#### Quantum of circulation    quantumOfCirculation
+#### Quantum of circulation
+    quantumOfCirculation
 
-#### Reduced Planck constant    reducedPlanckConstant
+#### Reduced Planck constant
+    reducedPlanckConstant
 
-#### Rydberg constant    rydberg
+#### Rydberg constant
+    rydberg
 
-#### Sackur-Tetrode constant at T=1 K and p=101.325 kPa    sackurTetrode
+#### Sackur-Tetrode constant at T=1 K and p=101.325 kPa
+    sackurTetrode
 
-#### Second radiation constant    secondRadiation
+#### Second radiation constant
+    secondRadiation
 
-#### Speed of light in vacuum    speedOfLight
+#### Speed of light in vacuum
+    speedOfLight
 
-#### Stefan-Boltzmann constant    stefanBoltzmann
+#### Stefan-Boltzmann constant
+    stefanBoltzmann
 
-#### Thomson cross section    thomsonCrossSection
+#### Thomson cross section
+    thomsonCrossSection
 
-#### Characteristic impedance of vacuum    vacuumImpedance
+#### Characteristic impedance of vacuum
+    vacuumImpedance
 
-#### Weak mixing angle    weakMixingAngle
+#### Weak mixing angle
+    weakMixingAngle
 
-#### Wien displacement law constant    wienDisplacement
+#### Wien displacement law constant
+    wienDisplacement
 
 ### Combinatorics
 #### bellNumbers
