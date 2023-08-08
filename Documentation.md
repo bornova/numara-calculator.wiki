@@ -90,7 +90,7 @@ More information on creating units can be found here: [Math.js User-Defined Unit
 
 ## Settings
 
-### Apperance
+### Appearance
 
 `Theme` System (Default) | Light | Dark
 
