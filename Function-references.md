@@ -792,157 +792,6 @@ Syntax: `re(x)`
 
 Also see: [im](#im), [conj](#conj), [abs](#abs), [arg](#arg)
 
-### Other constants
-#### Atomic mass constant
-    atomicMass
-
-#### Avogadro's number
-    avogadro
-
-#### Borh magneton
-    bohrMagneton
-
-#### Borh radius
-    bohrRadius
-
-#### Boltzmann constant
-    boltzmann
-
-#### Classical electron radius
-    classicalElectronRadius
-
-#### Conductance quantum
-    conductanceQuantum
-
-#### Coulomb's constant
-    coulomb
-
-#### Deuteron Mass
-    deuteronMass
-
-#### Efimov factor
-    efimovFactor
-
-#### Electric constant (vacuum permeability)
-    electricConstant
-
-#### Electron mass
-    electronMass
-
-#### Elementary charge
-    elementaryCharge
-
-#### Faraday constant
-    faraday
-
-#### Fermi coupling constant
-    fermiCoupling
-
-#### Fine-structure constant
-    fineStructure
-
-#### First radiation constant
-    firstRadiation
-
-#### Gas constant
-    gasConstant
-
-#### Newtonian constant of gravitation
-    gravitationConstant
-
-#### Standard acceleration of gravity (standard acceleration of free-fall on Earth)
-    gravity
-
-#### Hartree energy
-    hartreeEnergy
-
-#### Inverse conductance quantum
-    inverseConductanceQuantum
-
-#### Von Klitzing constant
-    klitzing
-
-#### Loschmidt constant at T=273.15 K and p=101.325 kPa
-    loschmidt
-
-#### Magnetic constant (vacuum permeability)
-    magneticConstant
-
-#### Magnetic flux quantum
-    magneticFluxQuantum
-
-#### Molar mass constant
-    molarMass
-
-#### Molar mass constant of carbon-12
-    molarMassC12
-
-#### Molar Planck constant
-    molarPlanckConstant
-
-#### Molar volume of an ideal gas at T=273.15 K and p=101.325 kPa
-    molarVolume
-
-#### Neutron mass
-    neutronMass
-
-#### Nuclear magneton
-    nuclearMagneton
-
-#### Planck charge
-    planckCharge
-
-#### Planck constant
-    planckConstant
-
-#### Planck length
-    planckLength
-
-#### Planck mass
-    planckMass
-
-#### Planck temperature
-    planckTemperature
-
-#### Planck time
-    planckTime
-
-#### Proton mass
-    protonMass
-
-#### Quantum of circulation
-    quantumOfCirculation
-
-#### Reduced Planck constant
-    reducedPlanckConstant
-
-#### Rydberg constant
-    rydberg
-
-#### Sackur-Tetrode constant at T=1 K and p=101.325 kPa
-    sackurTetrode
-
-#### Second radiation constant
-    secondRadiation
-
-#### Speed of light in vacuum
-    speedOfLight
-
-#### Stefan-Boltzmann constant
-    stefanBoltzmann
-
-#### Thomson cross section
-    thomsonCrossSection
-
-#### Characteristic impedance of vacuum
-    vacuumImpedance
-
-#### Weak mixing angle
-    weakMixingAngle
-
-#### Wien displacement law constant
-    wienDisplacement
-
 ### Combinatorics
 #### bellNumbers
 The Bell Numbers count the number of partitions of a set. A partition is a pairwise disjoint subset of S whose union is S. `bellNumbers` only takes integer arguments. The following condition must be enforced: n >= 0.
@@ -2671,26 +2520,6 @@ Syntax: `erf(x)`
     erf(-0.5)
     erf(4)
 
-### Expression
-#### evaluate
-Evaluate an expression or an array with expressions.
-
-Syntax: `evaluate(expression)` `evaluate(expression, scope)` `evaluate([expr1, expr2, expr3, ...])` `evaluate([expr1, expr2, expr3, ...], scope)`
-
-    evaluate("2 + 3")
-    evaluate("sqrt(16)")
-    evaluate("2 inch to cm")
-    evaluate("sin(x * pi)", { "x": 1/2 })
-    evaluate(["width=2", "height=4","width*height"])
-
-#### help
-Display documentation on a function or data type.
-
-Syntax: `help(object)` `help(string)`
-
-    help(sqrt)
-    help("complex")
-
 ### Signal
 #### freqz
 Calculates the frequency response of a filter given its numerator and denominator coefficients.
@@ -2849,12 +2678,203 @@ Syntax: `x to unit` `to(x, unit)`
     3.2kg to g
     16 bytes in bits
 
-### Core
-#### typed
-Create a typed function.
+### Special constants
+#### Atomic mass constant
 
-Syntax: `typed(signatures)` `typed(name, signatures)`
+    atomicMass
 
-    double = typed({ "number": f(x)=x+x, "string": f(x)=concat(x,x) })
-    double(2)
-    double("hello")
+#### Avogadro's number
+
+    avogadro
+
+#### Borh magneton
+
+    bohrMagneton
+
+#### Borh radius
+
+    bohrRadius
+
+#### Boltzmann constant
+
+    boltzmann
+
+#### Classical electron radius
+
+    classicalElectronRadius
+
+#### Conductance quantum
+
+    conductanceQuantum
+
+#### Coulomb's constant
+
+    coulomb
+
+#### Deuteron Mass
+
+    deuteronMass
+
+#### Efimov factor
+
+    efimovFactor
+
+#### Electric constant (vacuum permeability)
+
+    electricConstant
+
+#### Electron mass
+
+    electronMass
+
+#### Elementary charge
+
+    elementaryCharge
+
+#### Faraday constant
+
+    faraday
+
+#### Fermi coupling constant
+
+    fermiCoupling
+
+#### Fine-structure constant
+
+    fineStructure
+
+#### First radiation constant
+
+    firstRadiation
+
+#### Gas constant
+
+    gasConstant
+
+#### Newtonian constant of gravitation
+
+    gravitationConstant
+
+#### Standard acceleration of gravity (standard acceleration of free-fall on Earth)
+
+    gravity
+
+#### Hartree energy
+
+    hartreeEnergy
+
+#### Inverse conductance quantum
+
+    inverseConductanceQuantum
+
+#### Von Klitzing constant
+
+    klitzing
+
+#### Loschmidt constant at T=273.15 K and p=101.325 kPa
+
+    loschmidt
+
+#### Magnetic constant (vacuum permeability)
+
+    magneticConstant
+
+#### Magnetic flux quantum
+
+    magneticFluxQuantum
+
+#### Molar mass constant
+
+    molarMass
+
+#### Molar mass constant of carbon-12
+
+    molarMassC12
+
+#### Molar Planck constant
+
+    molarPlanckConstant
+
+#### Molar volume of an ideal gas at T=273.15 K and p=101.325 kPa
+
+    molarVolume
+
+#### Neutron mass
+
+    neutronMass
+
+#### Nuclear magneton
+
+    nuclearMagneton
+
+#### Planck charge
+
+    planckCharge
+
+#### Planck constant
+
+    planckConstant
+
+#### Planck length
+
+    planckLength
+
+#### Planck mass
+
+    planckMass
+
+#### Planck temperature
+
+    planckTemperature
+
+#### Planck time
+
+    planckTime
+
+#### Proton mass
+
+    protonMass
+
+#### Quantum of circulation
+
+    quantumOfCirculation
+
+#### Reduced Planck constant
+
+    reducedPlanckConstant
+
+#### Rydberg constant
+
+    rydberg
+
+#### Sackur-Tetrode constant at T=1 K and p=101.325 kPa
+
+    sackurTetrode
+
+#### Second radiation constant
+
+    secondRadiation
+
+#### Speed of light in vacuum
+
+    speedOfLight
+
+#### Stefan-Boltzmann constant
+
+    stefanBoltzmann
+
+#### Thomson cross section
+
+    thomsonCrossSection
+
+#### Characteristic impedance of vacuum
+
+    vacuumImpedance
+
+#### Weak mixing angle
+
+    weakMixingAngle
+
+#### Wien displacement law constant
+
+    wienDisplacement
