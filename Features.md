@@ -106,7 +106,7 @@ More information on creating units can be found here: [Math.js User-Defined Unit
 
 - Set the location of the notification pop up on the screen
 
-`Duration (seconds)` 1 | 3 | 5 | 10 | 30 | Close manually
+`Duration (seconds)` 1 | 3 | 5 (Default) | 10 | 30 | Close manually
 
 - Set the duration of the notification pop up on the screen or set to close it manually.
 
