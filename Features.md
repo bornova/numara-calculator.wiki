@@ -130,20 +130,20 @@ More information on creating units can be found here: [Math.js User-Defined Unit
 
 - Set the locale of the calculator. The type of decimal place and thousands separator, as well as the display of dates, will match the chosen locale. Choosing `System` will use the user's operating system locale.
 
-`Show day with date` On | Off
+`Show day with date` On | Off (Default)
 
 - If 'On', the day of the week will be prepended to the date output when performing date calculations and using keywords such as 'today' and 'now'.
 
-`Thousand separator` On | Off
+`Thousand separator` On (Default) | Off
 
 - Choose whether to use thousand separators for numbers grater than 999.
 
-  - `Copy with answer` On | Off
+  - `Copy with answer` On | Off (Default)
     Choose whether to include the thousand separator with the copied answer.
 
 ### Calculator
 
-`Numeric output` Number | BigNumber | Fraction
+`Numeric output` Number (Default) | BigNumber | Fraction
 
 - The type of numeric output for functions which cannot determine the numeric type from the inputs. For most functions though, the type of output is determined from the the input: a number as input will return a number as output, a BigNumber as input returns a BigNumber as output.
 
