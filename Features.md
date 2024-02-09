@@ -245,3 +245,6 @@ More information on creating units can be found here: [Math.js User-Defined Unit
 `Enabled` On (Default) | Off
 
 - Enable currency conversions. Currency rates are provided by floatrates.com and updates daily (once in 12 hours at 12 AM/PM)
+
+### Formula.js Integration
+- Numara can process limited number of Excel functions based on the [formulajs](https://github.com/formulajs/formulajs) library. For more information about available functions, please visit [https://formulajs.info](https://formulajs.info)
