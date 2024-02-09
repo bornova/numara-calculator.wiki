@@ -151,9 +151,18 @@ More information on creating units can be found here: [Math.js User-Defined Unit
 
   BigNumbers have higher precision than the default numbers of JavaScript, and Fractions store values in terms of a numerator and denominator.
 
-`Matrix type` Matrix (Default) | Array
+`Notation` Auto (Default) | Engineering | Exponential | Fixed | Bin | Hex | Oct
+- Numeric output type for answers.
 
-- The default type of matrix output for functions. Where possible, the type of matrix output from functions is determined from the function input: An array as input will return an Array, a Matrix as input will return a Matrix. In case of no matrix as input, the type of output is determined by the option matrix. In case of mixed matrix inputs, a matrix will be returned always.
+  'Auto' (default) Regular number notation for numbers having an absolute value between lower and upper bounds, and uses exponential notation elsewhere. Lower bound is included, upper bound is excluded. For example '123.4' and '1.4e7'.
+
+  'Exponential' - Always use exponential notation. For example '1.234e+2' and '1.4e+7'
+
+  'Engineering' - Always use engineering notation: always have exponential notation, and select the exponent to be a multiple of 3. For example '123.4e+0' and '14.0e+6'
+
+  'Fixed' - Always use regular number notation regardless of the exponential limits.
+
+  'Bin', 'Oct', or 'Hex' - Format the number using binary, octal, or hexadecimal notation. For example '0b1101' and '0x10fe'.
 
 `Precision` (0 - 16) Default 4
 
@@ -167,9 +176,9 @@ More information on creating units can be found here: [Math.js User-Defined Unit
 
 - Number determining the lower boundary for formatting a value with an exponent.
 
-`Always use exponential notation` On | Off (Default)
+`Matrix type` Matrix (Default) | Array
 
-- Set to always use exponential notation. For example '1.234e+2' and '1.4e+7'
+- The default type of matrix output for functions. Where possible, the type of matrix output from functions is determined from the function input: An array as input will return an Array, a Matrix as input will return a Matrix. In case of no matrix as input, the type of output is determined by the option matrix. In case of mixed matrix inputs, a matrix will be returned always.
 
 `Predictable output` On | Off (Default)
 
