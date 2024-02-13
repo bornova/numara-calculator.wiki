@@ -10,7 +10,7 @@ In addition to all [constants](https://mathjs.org/docs/reference/constants.html)
 
 `avg` Average all numeric values up to this keyword
 
-`lineX` Return answer from a specific line, where X is the line number. Ex. Line4 would return the answer from line 4.
+`lineX` Return answer from a specific line, where X is the line number. Ex. `line4` would return the answer from line 4.
 
 `today` Return today's date
 
