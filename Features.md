@@ -82,7 +82,7 @@ Above examples can be then used in Numara where `xyz(1, 2, 3)` outputs `6` and `
 
 Custom units can be defined to be used in the calculator. Each custom unit must be a typed as an object (name: unit | unit object) and separated by a comma `,`.
 
-    xunit: 12 foot,
+    xunit: '12 foot',
 
 Above examples can be then used in Numara where `5 xunit to ft` outputs `60 ft`
 
