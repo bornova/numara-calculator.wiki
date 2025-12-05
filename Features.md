@@ -193,5 +193,5 @@ More information on creating units can be found here: [Math.js User-Defined Unit
 `Rate update interval` On start (Default) | 1 hour | 3 hour | 6 hour | 12 hour
 - Set how often the currency exchange rates are updated.
 
-### Formula.js Integration
+## Formula.js Integration
 - Numara can process limited number of Excel functions based on the [formulajs](https://github.com/formulajs/formulajs) library. For more information about available functions, please visit [https://formulajs.info](https://formulajs.info)
