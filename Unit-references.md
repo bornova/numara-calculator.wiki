@@ -1,105 +1,26 @@
-## Reference
-Math.js comes with the following built-in units.
 
-|Base|Unit|
-|----|----|
-|Length|meter (m), inch (in), foot (ft), yard (yd), mile (mi), link (li), rod (rd), chain (ch), angstrom, mil|
-|Surface area|m2, sqin, sqft, sqyd, sqmi, sqrd, sqch, sqmil, acre, hectare|
-|Volume|m3, litre (l, L, lt, liter), cc, cuin, cuft, cuyd, teaspoon, tablespoon|
-|Liquid volume|minim, fluiddram (fldr), fluidounce (floz), gill (gi), cup (cp), pint (pt), quart (qt), gallon (gal), beerbarrel (bbl), oilbarrel (obl), hogshead, drop (gtt)|
-|Angles|rad (radian), deg (degree), grad (gradian), cycle, arcsec (arcsecond), arcmin (arcminute)|
-|Time|second (s, secs, seconds), minute (min, mins, minutes), hour (h, hr, hrs, hours), day (days), week (weeks), month (months), year (years), decade (decades), century (centuries), millennium (millennia)|
-|Frequency|hertz (Hz)|
-|Mass|gram(g), tonne, ton, grain (gr), dram (dr), ounce (oz), poundmass (lbm, lb, lbs), hundredweight (cwt), stick, stone|
-|Electric current|ampere (A)|
-|Temperature|kelvin (K), celsius (degC), fahrenheit (degF), rankine (degR)|
-|Amount of substance|mole (mol)|
-|Luminous intensity|candela (cd)|
-|Force|newton (N), dyne (dyn), poundforce (lbf), kip|
-|Energy|joule (J), erg, Wh, BTU, electronvolt (eV)|
-|Power|watt (W), hp|
-|Pressure|Pa, psi, atm, torr, bar, mmHg, mmH2O, cmH2O|
-|Electricity and magnetism|ampere (A), coulomb (C), watt (W), volt (V), ohm, farad (F), weber (Wb), tesla (T), henry (H), siemens (S), electronvolt (eV)|
-|Binary|bits (b), bytes (B)|
-
-### Prefixes
-The following decimal prefixes are available.
-|Name|Abbreviation|Value|
-|--- |--- |--- |
-|deca|da|1e1|
-|hecto|h|1e2|
-|kilo|k|1e3|
-|mega|M|1e6|
-|giga|G|1e9|
-|tera|T|1e12|
-|peta|P|1e15|
-|exa|E|1e18|
-|zetta|Z|1e21|
-|yotta|Y|1e24|
-|ronna|R|1e27|
-|quetta|Q|1e30|
-
-|Name|Abbreviation|Value|
-|--- |--- |--- |
-|deci|d|1e-1|
-|centi|c|1e-2|
-|milli|m|1e-3|
-|micro|u|1e-6|
-|nano|n|1e-9|
-|pico|p|1e-12|
-|femto|f|1e-15|
-|atto|a|1e-18|
-|zepto|z|1e-21|
-|yocto|y|1e-24|
-|ronto|r|1e-27|
-|quecto|q|1e-30|
-
-The following binary prefixes are available. They can be used with units bits (b) and bytes (B).
-|Name|Abbreviation|Value|
-|--- |--- |--- |
-|kibi|Ki|1024|
-|mebi|Mi|1024^2|
-|gibi|Gi|1024^3|
-|tebi|Ti|1024^4|
-|pebi|Pi|1024^5|
-|exi|Ei|1024^6|
-|zebi|Zi|1024^7|
-|yobi|Yi|1024^8|
-
-|Name|Abbreviation|Value|
-|--- |--- |--- |
-|kilo|k|1e3|
-|mega|M|1e6|
-|giga|G|1e9|
-|tera|T|1e12|
-|peta|P|1e15|
-|exa|E|1e18|
-|zetta|Z|1e21|
-|yotta|Y|1e24|
-
-## All units
 ### Amount Of Substance
 |Unit|Prefixes|
 |----|----|
-|mol|da, h, k, M, G, T, P, E, Z, Y, d, c, m, u, n, p, f, a, z, y|
-|mole|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto|
-|moles|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto|
+|mol|da, h, k, M, G, T, P, E, Z, Y, R, Q, d, c, m, u, n, p, f, a, z, y, r, q|
+|mole|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, ronna, quetta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto, ronto, quecto|
+|moles|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, ronna, quetta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto, ronto, quecto|
 
 ### Angle
 |Unit|Prefixes|
 |----|----|
-|rad|da, h, k, M, G, T, P, E, Z, Y, d, c, m, u, n, p, f, a, z, y|
-|radian|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto|
-|deg|da, h, k, M, G, T, P, E, Z, Y, d, c, m, u, n, p, f, a, z, y|
-|degree|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto|
-|grad|da, h, k, M, G, T, P, E, Z, Y, d, c, m, u, n, p, f, a, z, y|
-|gradian|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto|
+|rad|da, h, k, M, G, T, P, E, Z, Y, R, Q, d, c, m, u, n, p, f, a, z, y, r, q|
+|radian|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, ronna, quetta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto, ronto, quecto|
+|deg|da, h, k, M, G, T, P, E, Z, Y, R, Q, d, c, m, u, n, p, f, a, z, y, r, q|
+|degree|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, ronna, quetta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto, ronto, quecto|
+|grad|da, h, k, M, G, T, P, E, Z, Y, R, Q, d, c, m, u, n, p, f, a, z, y, r, q|
+|gradian|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, ronna, quetta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto, ronto, quecto|
 |cycle||
 |arcsec||
 |arcmin||
-|radians|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto|
-|degrees|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto|
-|gradians|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto|
+|radians|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, ronna, quetta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto, ronto, quecto|
+|degrees|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, ronna, quetta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto, ronto, quecto|
+|gradians|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, ronna, quetta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto, ronto, quecto|
 |cycles||
 |arcsecond||
 |arcseconds||
@@ -119,89 +40,89 @@ The following binary prefixes are available. They can be used with units bits (b
 ### Current
 |Unit|Prefixes|
 |----|----|
-|A|da, h, k, M, G, T, P, E, Z, Y, d, c, m, u, n, p, f, a, z, y|
-|ampere|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto|
-|amperes|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto|
-|amps|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto|
-|amp|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto|
+|A|da, h, k, M, G, T, P, E, Z, Y, R, Q, d, c, m, u, n, p, f, a, z, y, r, q|
+|ampere|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, ronna, quetta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto, ronto, quecto|
+|amperes|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, ronna, quetta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto, ronto, quecto|
+|amps|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, ronna, quetta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto, ronto, quecto|
+|amp|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, ronna, quetta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto, ronto, quecto|
 
 ### Electric Capacitance
 |Unit|Prefixes|
 |----|----|
-|farad|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto|
-|F|da, h, k, M, G, T, P, E, Z, Y, d, c, m, u, n, p, f, a, z, y|
-|farads|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto|
+|farad|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, ronna, quetta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto, ronto, quecto|
+|F|da, h, k, M, G, T, P, E, Z, Y, R, Q, d, c, m, u, n, p, f, a, z, y, r, q|
+|farads|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, ronna, quetta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto, ronto, quecto|
 
 ### Electric Charge
 |Unit|Prefixes|
 |----|----|
-|coulomb|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto|
-|C|da, h, k, M, G, T, P, E, Z, Y, d, c, m, u, n, p, f, a, z, y|
-|coulombs|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto|
+|coulomb|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, ronna, quetta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto, ronto, quecto|
+|C|da, h, k, M, G, T, P, E, Z, Y, R, Q, d, c, m, u, n, p, f, a, z, y, r, q|
+|coulombs|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, ronna, quetta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto, ronto, quecto|
 
 ### Electric Conductance
 |Unit|Prefixes|
 |----|----|
-|siemens|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto|
-|S|da, h, k, M, G, T, P, E, Z, Y, d, c, m, u, n, p, f, a, z, y|
+|siemens|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, ronna, quetta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto, ronto, quecto|
+|S|da, h, k, M, G, T, P, E, Z, Y, R, Q, d, c, m, u, n, p, f, a, z, y, r, q|
 
 ### Electric Inductance
 |Unit|Prefixes|
 |----|----|
-|henry|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto|
-|H|da, h, k, M, G, T, P, E, Z, Y, d, c, m, u, n, p, f, a, z, y|
+|henry|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, ronna, quetta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto, ronto, quecto|
+|H|da, h, k, M, G, T, P, E, Z, Y, R, Q, d, c, m, u, n, p, f, a, z, y, r, q|
 
 ### Electric Potential
 |Unit|Prefixes|
 |----|----|
-|volt|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto|
-|V|da, h, k, M, G, T, P, E, Z, Y, d, c, m, u, n, p, f, a, z, y|
-|volts|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto|
+|volt|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, ronna, quetta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto, ronto, quecto|
+|V|da, h, k, M, G, T, P, E, Z, Y, R, Q, d, c, m, u, n, p, f, a, z, y, r, q|
+|volts|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, ronna, quetta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto, ronto, quecto|
 
 ### Electric Resistance
 |Unit|Prefixes|
 |----|----|
-|ohm|da, h, k, M, G, T, P, E, Z, Y, d, c, m, u, n, p, f, a, z, y, deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto|
-|ohms|da, h, k, M, G, T, P, E, Z, Y, d, c, m, u, n, p, f, a, z, y, deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto|
+|ohm|da, h, k, M, G, T, P, E, Z, Y, R, Q, d, c, m, u, n, p, f, a, z, y, r, q, deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, ronna, quetta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto, ronto, quecto|
+|ohms|da, h, k, M, G, T, P, E, Z, Y, R, Q, d, c, m, u, n, p, f, a, z, y, r, q, deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, ronna, quetta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto, ronto, quecto|
 
 ### Energy
 |Unit|Prefixes|
 |----|----|
-|J|da, h, k, M, G, T, P, E, Z, Y, d, c, m, u, n, p, f, a, z, y|
-|joule|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto|
-|erg|da, h, k, M, G, T, P, E, Z, Y, d, c, m, u, n, p, f, a, z, y, deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto|
-|Wh|da, h, k, M, G, T, P, E, Z, Y, d, c, m, u, n, p, f, a, z, y|
+|J|da, h, k, M, G, T, P, E, Z, Y, R, Q, d, c, m, u, n, p, f, a, z, y, r, q|
+|joule|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, ronna, quetta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto, ronto, quecto|
+|erg|da, h, k, M, G, T, P, E, Z, Y, R, Q, d, c, m, u, n, p, f, a, z, y, r, q, deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, ronna, quetta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto, ronto, quecto|
+|Wh|da, h, k, M, G, T, P, E, Z, Y, R, Q, d, c, m, u, n, p, f, a, z, y, r, q|
 |BTU|MM|
-|eV|da, h, k, M, G, T, P, E, Z, Y, d, c, m, u, n, p, f, a, z, y|
-|electronvolt|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto|
+|eV|da, h, k, M, G, T, P, E, Z, Y, R, Q, d, c, m, u, n, p, f, a, z, y, r, q|
+|electronvolt|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, ronna, quetta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto, ronto, quecto|
 |BTUs|MM|
-|joules|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto|
-|electronvolts|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto|
+|joules|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, ronna, quetta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto, ronto, quecto|
+|electronvolts|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, ronna, quetta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto, ronto, quecto|
 
 ### Force
 |Unit|Prefixes|
 |----|----|
-|N|da, h, k, M, G, T, P, E, Z, Y, d, c, m, u, n, p, f, a, z, y|
-|newton|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto|
-|dyn|da, h, k, M, G, T, P, E, Z, Y, d, c, m, u, n, p, f, a, z, y|
-|dyne|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto|
+|N|da, h, k, M, G, T, P, E, Z, Y, R, Q, d, c, m, u, n, p, f, a, z, y, r, q|
+|newton|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, ronna, quetta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto, ronto, quecto|
+|dyn|da, h, k, M, G, T, P, E, Z, Y, R, Q, d, c, m, u, n, p, f, a, z, y, r, q|
+|dyne|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, ronna, quetta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto, ronto, quecto|
 |lbf||
 |poundforce||
-|kip|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto|
+|kip|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, ronna, quetta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto, ronto, quecto|
 |kilogramforce||
-|kips|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto|
+|kips|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, ronna, quetta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto, ronto, quecto|
 |kgf||
 
 ### Frequency
 |Unit|Prefixes|
 |----|----|
-|hertz|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto|
-|Hz|da, h, k, M, G, T, P, E, Z, Y, d, c, m, u, n, p, f, a, z, y|
+|hertz|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, ronna, quetta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto, ronto, quecto|
+|Hz|da, h, k, M, G, T, P, E, Z, Y, R, Q, d, c, m, u, n, p, f, a, z, y, r, q|
 
 ### Length
 |Unit|Prefixes|
 |----|----|
-|meter|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto|
+|meter|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, ronna, quetta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto, ronto, quecto|
 |inch||
 |foot||
 |yard||
@@ -210,7 +131,7 @@ The following binary prefixes are available. They can be used with units bits (b
 |rod||
 |chain||
 |angstrom||
-|m|da, h, k, M, G, T, P, E, Z, Y, d, c, m, u, n, p, f, a, z, y|
+|m|da, h, k, M, G, T, P, E, Z, Y, R, Q, d, c, m, u, n, p, f, a, z, y, r, q|
 |in||
 |ft||
 |yd||
@@ -219,7 +140,7 @@ The following binary prefixes are available. They can be used with units bits (b
 |rd||
 |ch||
 |mil||
-|meters|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto|
+|meters|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, ronna, quetta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto, ronto, quecto|
 |inches||
 |feet||
 |yards||
@@ -232,31 +153,31 @@ The following binary prefixes are available. They can be used with units bits (b
 ### Luminous Intensity
 |Unit|Prefixes|
 |----|----|
-|cd|da, h, k, M, G, T, P, E, Z, Y, d, c, m, u, n, p, f, a, z, y|
-|candela|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto|
+|cd|da, h, k, M, G, T, P, E, Z, Y, R, Q, d, c, m, u, n, p, f, a, z, y, r, q|
+|candela|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, ronna, quetta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto, ronto, quecto|
 
 ### Magnetic Flux
 |Unit|Prefixes|
 |----|----|
-|weber|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto|
-|Wb|da, h, k, M, G, T, P, E, Z, Y, d, c, m, u, n, p, f, a, z, y|
-|webers|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto|
+|weber|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, ronna, quetta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto, ronto, quecto|
+|Wb|da, h, k, M, G, T, P, E, Z, Y, R, Q, d, c, m, u, n, p, f, a, z, y, r, q|
+|webers|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, ronna, quetta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto, ronto, quecto|
 
 ### Magnetic Flux Density
 |Unit|Prefixes|
 |----|----|
-|tesla|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto|
-|T|da, h, k, M, G, T, P, E, Z, Y, d, c, m, u, n, p, f, a, z, y|
-|teslas|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto|
+|tesla|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, ronna, quetta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto, ronto, quecto|
+|T|da, h, k, M, G, T, P, E, Z, Y, R, Q, d, c, m, u, n, p, f, a, z, y, r, q|
+|teslas|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, ronna, quetta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto, ronto, quecto|
 
 ### Mass
 |Unit|Prefixes|
 |----|----|
-|g|da, h, k, M, G, T, P, E, Z, Y, d, c, m, u, n, p, f, a, z, y|
-|gram|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto|
-|ton|da, h, k, M, G, T, P, E, Z, Y, d, c, m, u, n, p, f, a, z, y|
-|t|da, h, k, M, G, T, P, E, Z, Y, d, c, m, u, n, p, f, a, z, y|
-|tonne|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto|
+|g|da, h, k, M, G, T, P, E, Z, Y, R, Q, d, c, m, u, n, p, f, a, z, y, r, q|
+|gram|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, ronna, quetta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto, ronto, quecto|
+|ton|da, h, k, M, G, T, P, E, Z, Y, R, Q, d, c, m, u, n, p, f, a, z, y, r, q|
+|t|da, h, k, M, G, T, P, E, Z, Y, R, Q, d, c, m, u, n, p, f, a, z, y, r, q|
+|tonne|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, ronna, quetta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto, ronto, quecto|
 |grain||
 |dram||
 |ounce||
@@ -269,9 +190,9 @@ The following binary prefixes are available. They can be used with units bits (b
 |oz||
 |lbm||
 |cwt||
-|grams|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto|
-|tons|da, h, k, M, G, T, P, E, Z, Y, d, c, m, u, n, p, f, a, z, y|
-|tonnes|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto|
+|grams|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, ronna, quetta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto, ronto, quecto|
+|tons|da, h, k, M, G, T, P, E, Z, Y, R, Q, d, c, m, u, n, p, f, a, z, y, r, q|
+|tonnes|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, ronna, quetta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto, ronto, quecto|
 |grains||
 |drams||
 |ounces||
@@ -284,20 +205,20 @@ The following binary prefixes are available. They can be used with units bits (b
 ### Power
 |Unit|Prefixes|
 |----|----|
-|W|da, h, k, M, G, T, P, E, Z, Y, d, c, m, u, n, p, f, a, z, y|
-|watt|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto|
+|W|da, h, k, M, G, T, P, E, Z, Y, R, Q, d, c, m, u, n, p, f, a, z, y, r, q|
+|watt|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, ronna, quetta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto, ronto, quecto|
 |hp||
-|VAR|da, h, k, M, G, T, P, E, Z, Y, d, c, m, u, n, p, f, a, z, y|
-|VA|da, h, k, M, G, T, P, E, Z, Y, d, c, m, u, n, p, f, a, z, y|
-|watts|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto|
+|VAR|da, h, k, M, G, T, P, E, Z, Y, R, Q, d, c, m, u, n, p, f, a, z, y, r, q|
+|VA|da, h, k, M, G, T, P, E, Z, Y, R, Q, d, c, m, u, n, p, f, a, z, y, r, q|
+|watts|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, ronna, quetta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto, ronto, quecto|
 
 ### Pressure
 |Unit|Prefixes|
 |----|----|
-|Pa|da, h, k, M, G, T, P, E, Z, Y, d, c, m, u, n, p, f, a, z, y|
+|Pa|da, h, k, M, G, T, P, E, Z, Y, R, Q, d, c, m, u, n, p, f, a, z, y, r, q|
 |psi||
 |atm||
-|bar|da, h, k, M, G, T, P, E, Z, Y, d, c, m, u, n, p, f, a, z, y, deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto|
+|bar|da, h, k, M, G, T, P, E, Z, Y, R, Q, d, c, m, u, n, p, f, a, z, y, r, q, deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, ronna, quetta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto, ronto, quecto|
 |torr||
 |mmHg||
 |mmH2O||
@@ -309,7 +230,7 @@ The following binary prefixes are available. They can be used with units bits (b
 ### Surface
 |Unit|Prefixes|
 |----|----|
-|m2|da, h, k, M, G, T, P, E, Z, Y, d, c, m, u, n, p, f, a, z, y|
+|m2|da, h, k, M, G, T, P, E, Z, Y, R, Q, d, c, m, u, n, p, f, a, z, y, r, q|
 |sqin||
 |sqft||
 |sqyd||
@@ -329,23 +250,23 @@ The following binary prefixes are available. They can be used with units bits (b
 ### Temperature
 |Unit|Prefixes|
 |----|----|
-|K|da, h, k, M, G, T, P, E, Z, Y, d, c, m, u, n, p, f, a, z, y|
-|degC|da, h, k, M, G, T, P, E, Z, Y, d, c, m, u, n, p, f, a, z, y|
-|degF|da, h, k, M, G, T, P, E, Z, Y, d, c, m, u, n, p, f, a, z, y|
-|degR|da, h, k, M, G, T, P, E, Z, Y, d, c, m, u, n, p, f, a, z, y|
-|kelvin|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto|
-|celsius|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto|
-|fahrenheit|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto|
-|rankine|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto|
+|K|da, h, k, M, G, T, P, E, Z, Y, R, Q, d, c, m, u, n, p, f, a, z, y, r, q|
+|degC|da, h, k, M, G, T, P, E, Z, Y, R, Q, d, c, m, u, n, p, f, a, z, y, r, q|
+|degF|da, h, k, M, G, T, P, E, Z, Y, R, Q, d, c, m, u, n, p, f, a, z, y, r, q|
+|degR|da, h, k, M, G, T, P, E, Z, Y, R, Q, d, c, m, u, n, p, f, a, z, y, r, q|
+|kelvin|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, ronna, quetta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto, ronto, quecto|
+|celsius|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, ronna, quetta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto, ronto, quecto|
+|fahrenheit|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, ronna, quetta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto, ronto, quecto|
+|rankine|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, ronna, quetta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto, ronto, quecto|
 
 ### Time
 |Unit|Prefixes|
 |----|----|
-|s|da, h, k, M, G, T, P, E, Z, Y, d, c, m, u, n, p, f, a, z, y|
+|s|da, h, k, M, G, T, P, E, Z, Y, R, Q, d, c, m, u, n, p, f, a, z, y, r, q|
 |min||
 |h||
-|second|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto|
-|sec|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto|
+|second|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, ronna, quetta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto, ronto, quecto|
+|sec|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, ronna, quetta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto, ronto, quecto|
 |minute||
 |hour||
 |day||
@@ -355,8 +276,8 @@ The following binary prefixes are available. They can be used with units bits (b
 |decade||
 |century||
 |millennium||
-|seconds|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto|
-|secs|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto|
+|seconds|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, ronna, quetta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto, ronto, quecto|
+|secs|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, ronna, quetta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto, ronto, quecto|
 |minutes||
 |mins||
 |hours||
@@ -373,10 +294,10 @@ The following binary prefixes are available. They can be used with units bits (b
 ### Volume
 |Unit|Prefixes|
 |----|----|
-|m3|da, h, k, M, G, T, P, E, Z, Y, d, c, m, u, n, p, f, a, z, y|
-|L|da, h, k, M, G, T, P, E, Z, Y, d, c, m, u, n, p, f, a, z, y|
-|l|da, h, k, M, G, T, P, E, Z, Y, d, c, m, u, n, p, f, a, z, y|
-|litre|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto|
+|m3|da, h, k, M, G, T, P, E, Z, Y, R, Q, d, c, m, u, n, p, f, a, z, y, r, q|
+|L|da, h, k, M, G, T, P, E, Z, Y, R, Q, d, c, m, u, n, p, f, a, z, y, r, q|
+|l|da, h, k, M, G, T, P, E, Z, Y, R, Q, d, c, m, u, n, p, f, a, z, y, r, q|
+|litre|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, ronna, quetta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto, ronto, quecto|
 |cuin||
 |cuft||
 |cuyd||
@@ -396,30 +317,30 @@ The following binary prefixes are available. They can be used with units bits (b
 |beerbarrel||
 |oilbarrel||
 |hogshead||
-|fldr||
-|floz||
-|gi||
-|cp||
-|pt||
-|qt||
-|gal||
-|bbl||
-|obl||
-|lt|da, h, k, M, G, T, P, E, Z, Y, d, c, m, u, n, p, f, a, z, y|
-|litres|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto|
-|liter|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto|
-|liters|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto|
+|lt|da, h, k, M, G, T, P, E, Z, Y, R, Q, d, c, m, u, n, p, f, a, z, y, r, q|
+|litres|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, ronna, quetta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto, ronto, quecto|
+|liter|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, ronna, quetta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto, ronto, quecto|
+|liters|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, ronna, quetta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto, ronto, quecto|
 |teaspoons||
 |tablespoons||
 |minims||
+|fldr||
 |fluiddrams||
+|floz||
 |fluidounces||
+|gi||
 |gills||
+|cp||
 |cups||
+|pt||
 |pints||
+|qt||
 |quarts||
+|gal||
 |gallons||
+|bbl||
 |beerbarrels||
+|obl||
 |oilbarrels||
 |hogsheads||
 |gtts||
