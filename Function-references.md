@@ -242,11 +242,13 @@ Also see: [square](#square), [sqrt](#sqrt), [cube](#cube), [multiply](#multiply)
 #### ceil
 Round a value towards plus infinity. If x is complex, both real and imaginary part are rounded towards plus infinity.
 
-Syntax: `ceil(x)`
+Syntax: `ceil(x)` `ceil(x, n)` `ceil(unit, valuelessUnit)` `ceil(unit, n, valuelessUnit)`
 
 	ceil(3.2)
 	ceil(3.8)
 	ceil(-4.2)
+	ceil(3.241cm, cm)
+	ceil(3.241cm, 2, cm)
 
 Also see: [floor](#floor), [fix](#fix), [round](#round)
 
@@ -297,23 +299,27 @@ Also see: [exp](#exp), [pow](#pow), [log](#log)
 #### fix
 Round a value towards zero. If x is complex, both real and imaginary part are rounded towards zero.
 
-Syntax: `fix(x)`
+Syntax: `fix(x)` `fix(x, n)` `fix(unit, valuelessUnit)` `fix(unit, n, valuelessUnit)`
 
 	fix(3.2)
 	fix(3.8)
 	fix(-4.2)
 	fix(-4.8)
+	fix(3.241cm, cm)
+	fix(3.241cm, 2, cm)
 
 Also see: [ceil](#ceil), [floor](#floor), [round](#round)
 
 #### floor
 Round a value towards minus infinity.If x is complex, both real and imaginary part are rounded towards minus infinity.
 
-Syntax: `floor(x)`
+Syntax: `floor(x)` `floor(x, n)` `floor(unit, valuelessUnit)` `floor(unit, n, valuelessUnit)`
 
 	floor(3.2)
 	floor(3.8)
 	floor(-4.2)
+	floor(3.241cm, cm)
+	floor(3.241cm, 2, cm)
 
 Also see: [ceil](#ceil), [fix](#fix), [round](#round)
 
@@ -329,7 +335,7 @@ Syntax: `gcd(a, b)` `gcd(a, b, c, ...)`
 Also see: [lcm](#lcm), [xgcd](#xgcd)
 
 #### hypot
-Calculate the hypotenusa of a list with values. 
+Calculate the hypotenuse of a list with values.
 
 Syntax: `hypot(a, b, c, ...)` `hypot([a, b, c, ...])`
 
@@ -458,7 +464,7 @@ Also see: [sqrt](#sqrt), [pow](#pow), [nthRoot](#nthroot)
 #### round
 round a value towards the nearest integer.If x is complex, both real and imaginary part are rounded towards the nearest integer. When n is specified, the value is rounded to n decimals.
 
-Syntax: `round(x)` `round(x, n)`
+Syntax: `round(x)` `round(x, n)` `round(unit, valuelessUnit)` `round(unit, n, valuelessUnit)`
 
 	round(3.2)
 	round(3.8)
@@ -466,11 +472,13 @@ Syntax: `round(x)` `round(x, n)`
 	round(-4.8)
 	round(pi, 3)
 	round(123.45678, 2)
+	round(3.241cm, 2, cm)
+	round([3.2, 3.8, -4.7])
 
 Also see: [ceil](#ceil), [floor](#floor), [fix](#fix)
 
 #### sign
-Compute the sign of a value. The sign of a value x is 1 when x>1, -1 when x<0, and 0 when x=0.
+Compute the sign of a value. The sign of a value x is 1 when x>0, -1 when x<0, and 0 when x=0.
 
 Syntax: `sign(x)`
 
@@ -627,13 +635,13 @@ Syntax: `composition(n, k)`
 Also see: [combinations](#combinations)
 
 #### stirlingS2
-he Stirling numbers of the second kind, counts the number of ways to partition a set of n labelled objects into k nonempty unlabelled subsets. `stirlingS2` only takes integer arguments. The following condition must be enforced: k <= n. If n = k or k = 1, then s(n,k) = 1.
+The Stirling numbers of the second kind, counts the number of ways to partition a set of n labelled objects into k nonempty unlabelled subsets. `stirlingS2` only takes integer arguments. The following condition must be enforced: k <= n. If n = k or k = 1, then s(n,k) = 1.
 
 Syntax: `stirlingS2(n, k)`
 
 	stirlingS2(5, 3)
 
-Also see: [bellNumbers](#bellnumbers)
+Also see: [bellNumbers](#bellnumbers), [bernoulli](#bernoulli)
 ### Complex
 #### arg
 Compute the argument of a complex value. If x = a+bi, the argument is computed as atan2(b, a).
@@ -871,6 +879,17 @@ Syntax: `version`
 
 
 ### Construction
+#### bigint
+Create a bigint, an integer with an arbitrary number of digits, from a number or string.
+
+Syntax: `bigint(x)`
+
+	123123123123123123 # a large number will lose digits
+	bigint("123123123123123123")
+	bignumber(["1", "3", "5"])
+
+Also see: [boolean](#boolean), [bignumber](#bignumber), [number](#number), [complex](#complex), [fraction](#fraction), [index](#index), [matrix](#matrix), [string](#string), [unit](#unit)
+
 #### bignumber
 Create a big number from a number or string.
 
@@ -882,7 +901,7 @@ Syntax: `bignumber(x)`
 	bignumber("7.2e500")
 	bignumber([0.1, 0.2, 0.3])
 
-Also see: [boolean](#boolean), [complex](#complex), [fraction](#fraction), [index](#index), [matrix](#matrix), [string](#string), [unit](#unit)
+Also see: [boolean](#boolean), [bigint](#bigint), [complex](#complex), [fraction](#fraction), [index](#index), [matrix](#matrix), [string](#string), [unit](#unit)
 
 #### boolean
 Convert a string or number into a boolean.
@@ -944,7 +963,7 @@ Syntax: `[start]` `[start:end]` `[start:step:end]` `[start1, start 2, ...]` `[st
 	B = [1, 2, 3]
 	B[B>1 and B<3]
 
-Also see: [bignumber](#bignumber), [boolean](#boolean), [complex](#complex), [matrix,](#matrix,), [number](#number), [range](#range), [string](#string), [unit](#unit)
+Also see: [bignumber](#bignumber), [boolean](#boolean), [complex](#complex), [matrix](#matrix), [number](#number), [range](#range), [string](#string), [unit](#unit)
 
 #### matrix
 Create a matrix.
@@ -975,7 +994,7 @@ Syntax: `x` `number(x)` `number(unit, valuelessUnit)`
 	number([true, false, true, true])
 	number(unit("52cm"), "m")
 
-Also see: [bignumber](#bignumber), [boolean](#boolean), [complex](#complex), [fraction](#fraction), [index](#index), [matrix](#matrix), [string](#string), [unit](#unit)
+Also see: [bignumber](#bignumber), [bigint](#bigint), [boolean](#boolean), [complex](#complex), [fraction](#fraction), [index](#index), [matrix](#matrix), [string](#string), [unit](#unit)
 
 #### sparse
 Create a sparse matrix.
@@ -1062,6 +1081,19 @@ Syntax: `not x` `not(x)`
 	not 0
 
 Also see: [and](#and), [or](#or), [xor](#xor)
+
+#### nullish
+Nullish coalescing operator. Returns the right-hand operand when the left-hand operand is null or undefined, and otherwise returns the left-hand operand.
+
+Syntax: `x ?? y` `nullish(x, y)`
+
+	null ?? 42
+	undefined ?? 42
+	0 ?? 42
+	false ?? 42
+	null ?? undefined ?? 42
+
+Also see: [and](#and), [or](#or), [not](#not)
 
 #### or
 Logical or. Test if at least one value is defined with a nonzero/nonempty value.
@@ -1167,7 +1199,7 @@ Syntax: `diag(x)` `diag(x, k)`
 Also see: [concat](#concat), [det](#det), [identity](#identity), [inv](#inv), [ones](#ones), [range](#range), [size](#size), [squeeze](#squeeze), [subset](#subset), [trace](#trace), [transpose](#transpose), [zeros](#zeros)
 
 #### diff
-Create a new matrix or array with the difference of the passed matrix or array.,Dim parameter is optional and used to indicant the dimension of the array/matrix to apply the difference,If no dimension parameter is passed it is assumed as dimension 0,Dimension is zero-based in javascript and one-based in the parser,Arrays must be 'rectangular' meaning arrays like [1, 2],If something is passed as a matrix it will be returned as a matrix but other than that all matrices are converted to arrays
+Create a new matrix or array with the difference of the passed matrix or array.,Dim parameter is optional and used to indicate the dimension of the array/matrix to apply the difference,If no dimension parameter is passed it is assumed as dimension 0,Dimension is zero-based in javascript and one-based in the parser,Arrays must be 'rectangular' meaning arrays like [1, 2],If something is passed as a matrix it will be returned as a matrix but other than that all matrices are converted to arrays
 
 Syntax: `diff(arr)` `diff(arr, dim)`
 
@@ -1194,16 +1226,17 @@ Syntax: `dot(A, B)` `A * B`
 Also see: [multiply](#multiply), [cross](#cross)
 
 #### eigs
-Calculate the eigenvalues and eigenvectors of a real symmetric matrix
+Calculate the eigenvalues and optionally eigenvectors of a square matrix
 
 Syntax: `eigs(x)`
 
 	eigs([[5, 2.3], [2.3, 1]])
+	eigs([[1, 2, 3], [4, 5, 6], [7, 8, 9]], { precision: 1e-6, eigenvectors: false })
 
 Also see: [inv](#inv)
 
 #### fft
-Calculate N-dimensional fourier transform
+Calculate N-dimensional Fourier transform
 
 Syntax: `fft(x)`
 
@@ -1271,7 +1304,7 @@ Syntax: `identity(n)` `identity(m, n)` `identity([m, n])`
 Also see: [concat](#concat), [det](#det), [diag](#diag), [inv](#inv), [ones](#ones), [range](#range), [size](#size), [squeeze](#squeeze), [subset](#subset), [trace](#trace), [transpose](#transpose), [zeros](#zeros)
 
 #### ifft
-Calculate N-dimensional inverse fourier transform
+Calculate N-dimensional inverse Fourier transform
 
 Syntax: `ifft(x)`
 
@@ -1291,7 +1324,7 @@ Syntax: `inv(x)`
 Also see: [concat](#concat), [det](#det), [diag](#diag), [identity](#identity), [ones](#ones), [range](#range), [size](#size), [squeeze](#squeeze), [subset](#subset), [trace](#trace), [transpose](#transpose), [zeros](#zeros)
 
 #### kron
-Calculates the kronecker product of 2 matrices or vectors.
+Calculates the Kronecker product of 2 matrices or vectors.
 
 Syntax: `kron(x, y)`
 
@@ -1301,13 +1334,25 @@ Syntax: `kron(x, y)`
 Also see: [multiply](#multiply), [dot](#dot), [cross](#cross)
 
 #### map
-Create a new matrix or array with the results of the callback function executed on each entry of the matrix/array.
+Create a new matrix or array with the results of the callback function executed on each entry of the matrix/array or the matrices/arrays.
 
-Syntax: `map(x, callback)`
+Syntax: `map(x, callback)` `map(x, y, ..., callback)`
 
 	map([1, 2, 3], square)
+	map([1, 2], [3, 4], f(a,b) = a + b)
 
 Also see: [filter](#filter), [forEach](#foreach)
+
+#### mapSlices
+Generate a matrix one dimension less than A by applying callback to each slice of A along dimension dim.
+
+Syntax: `mapSlices(A, dim, callback)`
+
+	A = [[1, 2], [3, 4]]
+	mapSlices(A, 1, sum)
+	mapSlices(A, 2, prod)
+
+Also see: [map](#map), [forEach](#foreach)
 
 #### matrixFromColumns
 Create a dense matrix from vectors as individual columns.
@@ -1672,6 +1717,16 @@ Syntax: `+x` `unaryPlus(x)`
 
 Also see: [add](#add), [subtract](#subtract), [unaryMinus](#unaryminus)
 ### Probability
+#### bernoulli
+The nth Bernoulli number
+
+Syntax: `bernoulli(n)`
+
+	bernoulli(4)
+	bernoulli(fraction(12))
+
+Also see: [combinations](#combinations), [gamma](#gamma), [stirlingS2](#stirlings2)
+
 #### combinations
 Compute the number of combinations of n items taken k at a time
 
@@ -1873,7 +1928,7 @@ Syntax: `equalText(x, y)`
 Also see: [compare](#compare), [compareNatural](#comparenatural), [compareText](#comparetext), [equal](#equal)
 
 #### larger
-Check if value x is larger than y. Returns true if x is larger than y, and false if not.
+Check if value x is larger than y. Returns true if x is larger than y, and false if not. Comparing a value with NaN returns false.
 
 Syntax: `x > y` `larger(x, y)`
 
@@ -1901,7 +1956,7 @@ Syntax: `x >= y` `largerEq(x, y)`
 Also see: [equal](#equal), [unequal](#unequal), [smallerEq](#smallereq), [smaller](#smaller), [compare](#compare)
 
 #### smaller
-Check if value x is smaller than value y. Returns true if x is smaller than y, and false if not.
+Check if value x is smaller than value y. Returns true if x is smaller than y, and false if not. Comparing a value with NaN returns false.
 
 Syntax: `x < y` `smaller(x, y)`
 
@@ -2073,7 +2128,7 @@ Syntax: `erf(x)`
 
 
 #### zeta
-Compute the Riemann Zeta Function using an infinite series and Riemanns Functional Equation for the entire complex plane
+Compute the Riemann Zeta Function using an infinite series and Riemann's Functional Equation for the entire complex plane
 
 Syntax: `zeta(s)`
 
@@ -2117,7 +2172,7 @@ Syntax: `mad(a, b, c, ...)` `mad(A)`
 Also see: [mean](#mean), [median](#median), [std](#std), [abs](#abs)
 
 #### max
-Compute the maximum value of a list of values.
+Compute the maximum value of a list of values. If any NaN values are found, the function yields the last NaN in the input.
 
 Syntax: `max(a, b, c, ...)` `max(A)` `max(A, dimension)`
 
@@ -2156,7 +2211,7 @@ Syntax: `median(a, b, c, ...)` `median(A)`
 Also see: [max](#max), [mean](#mean), [min](#min), [prod](#prod), [std](#std), [sum](#sum), [variance](#variance), [quantileSeq](#quantileseq)
 
 #### min
-Compute the minimum value of a list of values.
+Compute the minimum value of a list of values. If any NaN values are found, the function yields the last NaN in the input.
 
 Syntax: `min(a, b, c, ...)` `min(A)` `min(A, dimension)`
 
@@ -2193,7 +2248,7 @@ Syntax: `prod(a, b, c, ...)` `prod(A)`
 Also see: [max](#max), [mean](#mean), [min](#min), [median](#median), [min](#min), [std](#std), [sum](#sum), [variance](#variance)
 
 #### quantileSeq
-Compute the prob order quantile of a matrix or a list with values. The sequence is sorted and the middle value is returned. Supported types of sequence values are: Number, BigNumber, Unit Supported types of probablity are: Number, BigNumber. 
+Compute the prob order quantile of a matrix or a list with values. The sequence is sorted and the middle value is returned. Supported types of sequence values are: Number, BigNumber, Unit Supported types of probability are: Number, BigNumber. 
 
 In case of a (multi dimensional) array or matrix, the prob order quantile of all elements will be calculated.
 
@@ -2228,7 +2283,7 @@ Syntax: `sum(a, b, c, ...)` `sum(A)` `sum(A, dimension)`
 	sum([2, 3, 4, 1])
 	sum([2, 5; 4, 3])
 
-Also see: [max](#max), [mean](#mean), [median](#median), [min](#min), [prod](#prod), [std](#std), [sum](#sum), [variance](#variance)
+Also see: [max](#max), [mean](#mean), [median](#median), [min](#min), [prod](#prod), [std](#std), [variance](#variance)
 
 #### variance
 Compute the variance of all values. Optional parameter normalization can be "unbiased" (default), "uncorrected", or "biased".
@@ -2274,7 +2329,7 @@ Syntax: `acot(x)`
 Also see: [cot](#cot), [atan](#atan)
 
 #### acoth
-Calculate the hyperbolic arccotangent of a value, defined as `acoth(x) = (ln((x+1)/x) + ln(x/(x-1))) / 2`.
+Calculate the inverse hyperbolic tangent of a value, defined as `acoth(x) = (ln((x+1)/x) + ln(x/(x-1))) / 2`.
 
 Syntax: `acoth(x)`
 
@@ -2295,7 +2350,7 @@ Syntax: `acsc(x)`
 Also see: [csc](#csc), [asin](#asin), [asec](#asec)
 
 #### acsch
-Calculate the hyperbolic arccosecant of a value, defined as `acsch(x) = ln(1/x + sqrt(1/x^2 + 1))`.
+Calculate the inverse hyperbolic cosecant of a value, defined as `acsch(x) = ln(1/x + sqrt(1/x^2 + 1))`.
 
 Syntax: `acsch(x)`
 
@@ -2526,6 +2581,19 @@ Syntax: `x to unit` `to(x, unit)`
 	16 bytes in bits
 
 
+
+#### toBest
+Converts to the most appropriate display unit.
+
+Syntax: `toBest(x)` `toBest(x, unitList)` `toBest(x, unitList, options)`
+
+	toBest(unit(5000, "m"))
+	toBest(unit(3500000, "W"))
+	toBest(unit(0.000000123, "A"))
+	toBest(unit(10, "m"), "cm")
+	toBest(unit(10, "m"), "mm,km", {offset: 1.5})
+
+
 ### Utils
 #### bin
 Format a number as binary
@@ -2537,7 +2605,7 @@ Syntax: `bin(value)`
 Also see: [oct](#oct), [hex](#hex)
 
 #### clone
-Clone a variable. Creates a copy of primitive variables,and a deep copy of matrices
+Clone a variable. Creates a copy of primitive variables, and a deep copy of matrices
 
 Syntax: `clone(x)`
 
@@ -2586,6 +2654,28 @@ Syntax: `hex(value)`
 
 Also see: [bin](#bin), [oct](#oct)
 
+#### isBounded
+Test whether a value or its entries are bounded.
+
+Syntax: `isBounded(x)`
+
+	isBounded(Infinity)
+	isBounded(bigint(3))
+	isBounded([3, -Infinity, -3])
+
+Also see: [isFinite](#isfinite), [isNumeric](#isnumeric), [isNaN](#isnan), [isNegative](#isnegative), [isPositive](#ispositive)
+
+#### isFinite
+Test whether a value is finite, elementwise on collections.
+
+Syntax: `isFinite(x)`
+
+	isFinite(Infinity)
+	isFinite(bigint(3))
+	isFinite([3, -Infinity, -3])
+
+Also see: [isBounded](#isbounded), [isNumeric](#isnumeric), [isNaN](#isnan), [isNegative](#isnegative), [isPositive](#ispositive)
+
 #### isInteger
 Test whether a value is an integer number.
 
@@ -2607,7 +2697,7 @@ Syntax: `isNaN(x)`
 	isNaN(NaN)
 	isNaN(Infinity)
 
-Also see: [isNegative](#isnegative), [isNumeric](#isnumeric), [isPositive](#ispositive), [isZero](#iszero)
+Also see: [isNegative](#isnegative), [isNumeric](#isnumeric), [isPositive](#ispositive), [isZero](#iszero), [isFinite](#isfinite), [isBounded](#isbounded)
 
 #### isNegative
 Test whether a value is negative: smaller than zero.
@@ -2635,7 +2725,7 @@ Syntax: `isNumeric(x)`
 	isNumeric(2 + 3i)
 	isNumeric([2.3, "foo", false])
 
-Also see: [isInteger](#isinteger), [isZero](#iszero), [isNegative](#isnegative), [isPositive](#ispositive), [isNaN](#isnan), [hasNumericValue](#hasnumericvalue)
+Also see: [isInteger](#isinteger), [isZero](#iszero), [isNegative](#isnegative), [isPositive](#ispositive), [isNaN](#isnan), [hasNumericValue](#hasnumericvalue), [isFinite](#isfinite), [isBounded](#isbounded)
 
 #### isPositive
 Test whether a value is positive: larger than zero.
@@ -2673,18 +2763,19 @@ Syntax: `isZero(x)`
 Also see: [isInteger](#isinteger), [isNumeric](#isnumeric), [isNegative](#isnegative), [isPositive](#ispositive)
 
 #### numeric
-Convert a numeric input to a specific numeric type: number, BigNumber, or Fraction.
+Convert a numeric input to a specific numeric type: number, BigNumber, bigint, or Fraction.
 
 Syntax: `numeric(x)`
 
 	numeric("4")
 	numeric("4", "number")
+	numeric("4", "bigint")
 	numeric("4", "BigNumber")
 	numeric("4", "Fraction")
 	numeric(4, "Fraction")
 	numeric(fraction(2, 5), "number")
 
-Also see: [number](#number), [fraction](#fraction), [bignumber](#bignumber), [string](#string), [format](#format)
+Also see: [number](#number), [bigint](#bigint), [fraction](#fraction), [bignumber](#bignumber), [string](#string), [format](#format)
 
 #### oct
 Format a number as octal
@@ -2728,11 +2819,11 @@ Also see: [getMatrixDataType](#getmatrixdatatype)
 
 	avogadro
 
-#### Borh magneton
+#### Bohr magneton
 
 	bohrMagneton
 
-#### Borh radius
+#### Bohr radius
 
 	bohrRadius
 
@@ -2748,9 +2839,13 @@ Also see: [getMatrixDataType](#getmatrixdatatype)
 
 	conductanceQuantum
 
+#### Coulomb's constant. Deprecated in favor of coulombConstant
+
+	coulombConstant
+
 #### Coulomb's constant
 
-	coulomb
+	coulombConstant
 
 #### Deuteron Mass
 
