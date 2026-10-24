@@ -1038,6 +1038,26 @@ Syntax: `value unit` `unit(value, unit)` `unit(string)`
 	unit("23 deg")
 
 Also see: [bignumber](#bignumber), [boolean](#boolean), [complex](#complex), [index](#index), [matrix](#matrix), [number](#number), [string](#string)
+### Fraction
+#### den
+Get the denominator of a fraction.
+
+Syntax: `den(x)`
+
+	den(fraction(2, 3))
+	den(fraction(5, 8))
+
+Also see: [num](#num), [fraction](#fraction)
+
+#### num
+Get the numerator of a fraction.
+
+Syntax: `num(x)`
+
+	num(fraction(2, 3))
+	num(fraction(5, 8))
+
+Also see: [den](#den), [fraction](#fraction)
 ### Geometry
 #### distance
 Calculates the Euclidean distance between two points.
