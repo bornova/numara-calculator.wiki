@@ -4,7 +4,7 @@ Numara is a sleek, minimal-but-powerful notepad calculator that evaluates expres
 
 ### Documentation
 
-* [Features](https://github.com/bornova/numara-calculator/wiki/Features) — Shortcut keywords, percentages, number base conversions, date math, plotting, currencies, labels, code folding, selection stats, cross-page variables, user-defined functions/units, and library integrations
+* [Features](https://github.com/bornova/numara-calculator/wiki/Features) — Variables, shortcut keywords, percentages, number base conversions, date math, plotting, currencies, labels, code folding, selection stats, cross-page variables, user-defined functions/units, library integrations, and offline/update support
 * [Settings](https://github.com/bornova/numara-calculator/wiki/Settings) — Complete guide to General, Editor, Calculator, Format, and Sync settings
 * [Keyboard shortcuts](https://github.com/bornova/numara-calculator/wiki/Keyboard-shortcuts) — Keyboard shortcuts and quick mouse/UI interactions
 * [Function references](https://github.com/bornova/numara-calculator/wiki/Function-references) — Built-in Math.js functions and special constants

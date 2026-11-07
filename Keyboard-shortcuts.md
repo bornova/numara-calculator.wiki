@@ -39,4 +39,5 @@
 | **Drag / double-click panel divider** | Resize input and output panels / reset to default width |
 | **Drag / double-click docked page list edge** | Resize docked page list / reset to default width |
 | **Drag and drop page in page list / page tabs** | Reorder pages |
+| **Click floating scroll-to-top button** (bottom right) | Smoothly scroll the input and output panels back to the top |
 | **Right-click input / output panel** *(Desktop)* | Copy line, answer, line with answer, or all lines/answers |
