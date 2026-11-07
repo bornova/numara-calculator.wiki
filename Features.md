@@ -4,19 +4,21 @@ In addition to all [constants](https://mathjs.org/docs/reference/constants.html)
 
 `ans` or `_` Returns the answer from the previous calculated line.
 
-`total` Totals all numeric values up to this keyword.
+`total` Totals all numeric (or compatible unit) values up to this keyword.
 
-`subtotal` Totals numeric values within a calculation block after a blank line.
+`subtotal` Totals numeric (or compatible unit) values within a calculation block after a blank line.
 
-`avg` Averages all numeric values up to this keyword.
+`avg` Averages all numeric (or compatible unit) values up to this keyword.
 
-`subavg` Averages numeric values within a calculation block after a blank line.
+`subavg` Averages numeric (or compatible unit) values within a calculation block after a blank line.
 
 `lineX` Returns the answer from a specific line, where `X` is the line number. Ex. `line4` returns the answer from line 4. Clicking a line number in the gutter (above the active line) inserts `lineX` at the cursor.
 
 `today` Returns today's date.
 
 `now` Returns today's date and time.
+
+> `total`, `subtotal`, `avg`, and `subavg` can also be used inside larger expressions (e.g. `total * 1.15` or `subtotal + 10%`).
 
 ### Percentage calculations
 
@@ -30,9 +32,18 @@ Numara supports natural percentage expressions, percentage offsets on numbers/va
     30 is what % of 120           | 25%
     0.25 in %                     | 25%
 
+### Number base conversions
+
+You can enter binary (`0b`), octal (`0o`), and hexadecimal (`0x`) literals and convert expressions to another base using `in` or `to` followed by `bin`, `oct`, or `hex`:
+
+    255 in hex                    | 0xff
+    10 in bin                     | 0b1010
+    64 to oct                     | 0o100
+    0xff + 0b1010                 | 265
+
 ### Simple date calculations
 
-Numara allows you to do simple date additions and subtractions such as `today + 3 weeks` and `now + 36 hours`. You can also add or subtract durations from a specific date such as `7/31/2023 + 4 days`, or subtract two dates to find the duration between them (e.g. `01/20/2026 - 01/15/2026` outputs `5 days`, and `01/20/2026 - 01/15/2026 in hours` outputs `120 hours`), where the date matches your configured **Date format** setting (`MM/DD/YYYY`, `DD/MM/YYYY`, or `YYYY-MM-DD`). Supported duration units include `millisecond`, `second`, `minute`, `hour`, `day`, `week`, `month`, `quarter`, `year`, `decade`, `century` (`centuries`), and `millennium` (`millennia`). If a date is entered without a duration operator or second date, the expression is evaluated as division (e.g. `7 / 31 / 2023`).
+Numara allows you to do simple date additions and subtractions such as `today + 3 weeks`, `now + 36 hours`, or chained durations like `today + 1 year + 2 months - 3 days`. You can also add or subtract durations from a specific date (or date variable) such as `7/31/2023 + 4 days`, or subtract two dates to find the duration between them (e.g. `01/20/2026 - 01/15/2026` outputs `5 days`, and `01/20/2026 - 01/15/2026 in hours` outputs `120 hours`), where the date matches your configured **Date format** setting (`MM/DD/YYYY`, `DD/MM/YYYY`, or `YYYY-MM-DD`). Supported duration units include `millisecond`, `second`, `minute`, `hour`, `day`, `week`, `month`, `quarter`, `year`, `decade`, `century` (`centuries`), and `millennium` (`millennia`). If a date is entered without a duration operator or second date, the expression is evaluated as division (e.g. `7 / 31 / 2023`).
 
 ### Function plotting
 
@@ -76,14 +87,15 @@ Lines starting with Markdown-style headings (`# Heading`, `## Subheading`, up to
 
 ### Selection statistics
 
-Selecting multiple lines in the editor automatically displays live summary statistics (**Sum**, **Avg**, **Min**, **Max**, and **Count**) in the bottom status bar for all numeric and compatible unit answers in the selection. Clicking the statistics summary copies it to the clipboard.
+Selecting multiple lines in the editor automatically displays live summary statistics (**Sum**, **Avg**, and **Count**) in the bottom status bar for numeric answers in the selection. Clicking the statistics summary copies the sum to the clipboard.
 
 ### Pages and cross-page references
 
 Numara supports multiple calculation pages accessible from the page list or as horizontal tabs in the bottom bar (when **Page list position** is set to `Tabs`):
 
-- Create new pages using the **New Page** dropdown, rename pages inline (via the rename button, by double-clicking the page title in the bottom bar, or by double-clicking/right-clicking a page tab), and duplicate or delete pages.
+- Create new pages using the **New Page** dropdown, rename pages inline (via the rename button, by double-clicking a page in the page list, by double-clicking the page title in the bottom bar, or by double-clicking/right-clicking a page tab), and duplicate or delete pages.
 - Sort pages by date (`Older to newer`, `Newer to older`) or alphabetically (`A to Z`, `Z to A`) in the page list, or reorder them via drag-and-drop in both the page list and page tabs.
+- Each page preserves its own undo/redo history, cursor position, and folded sections when switching pages.
 - Copy or print page calculations, and import/export `.num` files in the desktop app.
 
 You can import variables from another page using the `page()` function (with autocomplete support for both page names and exported page variables):
@@ -104,7 +116,7 @@ Custom functions, constants, and objects can be added and managed in the **User 
 - **Parameters** *(optional)*: Comma-separated parameter names for functions (e.g. `x, y, z`). Leave blank for constants or objects (or enter `()` for zero-argument functions).
 - **Expression or multi-line JS body**: A single expression (e.g. `x + y + z`, `123`, or `{ base: 300, bonus: 1.25 }`) or a multi-line JavaScript function body (e.g. `return x + y + z`).
 
-For example, with `xyz(x, y, z) = x + y + z`, `myConstant = 123`, and `rates = { base: 300, bonus: 1.25 }`, `xyz(1, 2, 3)` outputs `6`, `myConstant` outputs `123`, and `rates.base * rates.bonus` outputs `375`. User-defined functions also have access to `math`, `luxon`, `nerdamer`, and `formulajs` in their scope. Saved items can be edited or deleted directly from the list.
+For example, with `xyz(x, y, z) = x + y + z`, `myConstant = 123`, and `rates = { base: 300, bonus: 1.25 }`, `xyz(1, 2, 3)` outputs `6`, `myConstant` outputs `123`, and `rates.base * rates.bonus` outputs `375`. User-defined functions also have access to `math`, `luxon` (`DateTime`), `nerdamer`, and `formulajs` in their scope. Saved items can be edited (by clicking the edit icon or double-clicking the item) or deleted directly from the list.
 
 #### Units
 
