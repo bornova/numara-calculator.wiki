@@ -20,31 +20,35 @@ In addition to all [constants](https://mathjs.org/docs/reference/constants.html)
 
 ### Percentage calculations
 
-Numara supports natural percentage expressions in addition to standard arithmetic:
+Numara supports natural percentage expressions, percentage offsets on numbers/variables/units, and percentage ratio queries:
 
     10% of 100                    | 10
     100 + 20%                     | 120
     100 - 20%                     | 80
     15% of (50 + 50)              | 15
+    20 as % of 80                 | 25%
+    30 is what % of 120           | 25%
+    0.25 in %                     | 25%
 
 ### Simple date calculations
 
-Numara allows you to do simple date additions and subtractions such as `today + 3 weeks` and `now + 36 hours`. You can also add or subtract durations from a specific date such as `7/31/2023 + 4 days`, where the date matches your configured **Date format** setting (`System`, `MM/DD/YYYY`, `DD/MM/YYYY`, or `YYYY-MM-DD`). Supported duration units include `millisecond`, `second`, `minute`, `hour`, `day`, `week`, `month`, `quarter`, `year`, `decade`, `century` (`centuries`), and `millennium` (`millennia`). If a date is entered without a duration operator, the expression is evaluated as division (e.g. `7 / 31 / 2023`).
+Numara allows you to do simple date additions and subtractions such as `today + 3 weeks` and `now + 36 hours`. You can also add or subtract durations from a specific date such as `7/31/2023 + 4 days`, or subtract two dates to find the duration between them (e.g. `01/20/2026 - 01/15/2026` outputs `5 days`, and `01/20/2026 - 01/15/2026 in hours` outputs `120 hours`), where the date matches your configured **Date format** setting (`MM/DD/YYYY`, `DD/MM/YYYY`, or `YYYY-MM-DD`). Supported duration units include `millisecond`, `second`, `minute`, `hour`, `day`, `week`, `month`, `quarter`, `year`, `decade`, `century` (`centuries`), and `millennium` (`millennia`). If a date is entered without a duration operator or second date, the expression is evaluated as division (e.g. `7 / 31 / 2023`).
 
 ### Function plotting
 
 When an expression is entered as a single-variable function such as `f(x) = 2x^2 + 3x - 5`, Numara outputs a plot button on the output panel. Clicking the button displays an interactive plot in a dialog where you can:
 
+- Toggle function chips in the header to overlay and compare multiple functions from the current page on the same graph.
 - Pan and zoom the viewport, or click **Reset View** to restore the initial view.
 - Toggle **Cross** (crosshair lines), **Derivative** (first derivative curve and slope tooltip), and **Grid**.
-- Open **Axis Settings** to configure **X-Axis Precision** (`0 - 16`), toggle **Auto Range**, or set custom `x` and `y` axis domain bounds.
+- Open **Axis Settings** to configure **X-Axis Precision** (`0 - 16`), toggle **Auto Range** (which automatically scales around roots, vertices, and intersections), or set custom `x` and `y` axis domain bounds.
 - Click **Export SVG** to download the plot as an `.svg` file.
 
 Plot functions can also reference numeric variables defined earlier on the page (e.g. `a = 2` followed by `f(x) = a * x^2`).
 
 ### Currency calculations
 
-When enabled, Numara fetches exchange rates from [frankfurter.dev](https://frankfurter.dev) and registers currencies as units. You can use three-letter ISO currency codes (case-insensitive) or currency symbols (`$`, `€`, `£`, `¥`, `₽`, `₺`, etc.) in calculations such as `1 usd to eur`, `$10 to EUR`, `10 € to USD`, and `25 hours * $50/hr`.
+When enabled, Numara fetches exchange rates from [frankfurter.dev](https://frankfurter.dev) and registers currencies as units. You can use three-letter ISO currency codes (case-insensitive) or currency symbols (`$`, `€`, `£`, `¥`, `₹`, `₩`, `₽`, `₺`, `R$`, `₪`, `₱`, `฿`, `₫`, `₴`, `₦`, `zł`, `Kč`, `₿`, etc.) in calculations such as `1 usd to eur`, `$10 to EUR`, `10 € to USD`, `R$50 to USD`, and `25 hours * $50/hr`.
 
 ### Commenting
 
@@ -70,18 +74,23 @@ You can prefix any line with a descriptive label followed by a colon `:`. Numara
 
 Lines starting with Markdown-style headings (`# Heading`, `## Subheading`, up to `######`, or `// # Heading`) define collapsible sections in the editor. Clicking the fold arrow in the gutter (or pressing `Ctrl+Q`) collapses or expands all lines under the heading until the next heading of equal or higher level, or until an explicit end-of-section marker (`#`, `#!`, or `// #!`).
 
+### Selection statistics
+
+Selecting multiple lines in the editor automatically displays live summary statistics (**Sum**, **Avg**, **Min**, **Max**, and **Count**) in the bottom status bar for all numeric and compatible unit answers in the selection. Clicking the statistics summary copies it to the clipboard.
+
 ### Pages and cross-page references
 
-Numara supports multiple calculation pages accessible from the sidebar:
+Numara supports multiple calculation pages accessible from the page list or as horizontal tabs in the bottom bar (when **Page list position** is set to `Tabs`):
 
-- Create, rename (or double-click the page title in the bottom bar), duplicate, and delete pages.
-- Sort pages by date (`Older to newer`, `Newer to older`), alphabetically (`A to Z`, `Z to A`), or reorder them via drag-and-drop.
+- Create new pages using the **New Page** dropdown, rename pages inline (via the rename button, by double-clicking the page title in the bottom bar, or by double-clicking/right-clicking a page tab), and duplicate or delete pages.
+- Sort pages by date (`Older to newer`, `Newer to older`) or alphabetically (`A to Z`, `Z to A`) in the page list, or reorder them via drag-and-drop in both the page list and page tabs.
 - Copy or print page calculations, and import/export `.num` files in the desktop app.
 
-You can import variables from another page using the `page()` function:
+You can import variables from another page using the `page()` function (with autocomplete support for both page names and exported page variables):
 
     r = page("Rates")             | Rates
     6 * r.hourly * (1 + r.gst)    | 535.5
+    page("Rates").hourly * 2      | 170
 
 Clicking the page name in the output panel opens that page directly, and hovering over it displays the count and names of its exported variables.
 
@@ -89,26 +98,24 @@ Clicking the page name in the output panel opens that page directly, and hoverin
 
 #### Functions
 
-Custom functions, constants, and objects can be defined to be used in the calculator. Each entry must be typed as an object property (`name: function | value | object`) and separated by a comma `,`:
+Custom functions, constants, and objects can be added and managed in the **User Defined Functions & Units** dialog under the **Functions** tab:
 
-    xyz: (x, y, z) => {
-      return x + y + z
-    },
-    myConstant: 123,
-    rates: {
-      base: 300,
-      bonus: 1.25
-    }
+- **Name**: Identifier for the function, constant, or object (e.g. `xyz`, `myConstant`, or `rates`).
+- **Parameters** *(optional)*: Comma-separated parameter names for functions (e.g. `x, y, z`). Leave blank for constants or objects (or enter `()` for zero-argument functions).
+- **Expression or multi-line JS body**: A single expression (e.g. `x + y + z`, `123`, or `{ base: 300, bonus: 1.25 }`) or a multi-line JavaScript function body (e.g. `return x + y + z`).
 
-The above examples can then be used in Numara where `xyz(1, 2, 3)` outputs `6`, `myConstant` outputs `123`, and `rates.base * rates.bonus` outputs `375`. User-defined functions also have access to `math`, `luxon`, `nerdamer`, and `formulajs` in their scope.
+For example, with `xyz(x, y, z) = x + y + z`, `myConstant = 123`, and `rates = { base: 300, bonus: 1.25 }`, `xyz(1, 2, 3)` outputs `6`, `myConstant` outputs `123`, and `rates.base * rates.bonus` outputs `375`. User-defined functions also have access to `math`, `luxon`, `nerdamer`, and `formulajs` in their scope. Saved items can be edited or deleted directly from the list.
 
 #### Units
 
-Custom units can be defined to be used in the calculator. Each custom unit must be typed as an object property (`name: unit | unit object`) and separated by a comma `,`:
+Custom units can be added and managed under the **Units** tab:
 
-    xunit: '12 foot',
+- **Unit name**: Identifier for the unit (e.g. `xunit`).
+- **Definition**: Base unit definition (e.g. `12 foot`).
+- **Aliases** *(optional)*: Comma-separated alternative names for the unit (e.g. `xunits, xu`).
+- **Prefixes**: Unit prefix support (`None`, `Short (k, M, G...)`, `Long (kilo, mega...)`, `Binary short (Ki, Mi...)`, or `Binary long (kibi, mebi...)`).
 
-The above example can then be used in Numara where `5 xunit to ft` outputs `60 ft`.
+For example, defining `xunit` as `12 foot` allows you to write `5 xunit to ft`, which outputs `60 ft`.
 
 More information on creating units can be found here: [Math.js User-Defined Units](https://mathjs.org/docs/datatypes/units.html#userdefined-units)
 
