@@ -104,7 +104,7 @@ Selecting multiple lines in the editor automatically displays live summary stati
 
 Numara supports multiple calculation pages accessible from the page list or as horizontal tabs in the bottom bar (when **Page list position** is set to `Tabs`):
 
-- Create new pages using the **New Page** dropdown, rename pages inline (via the rename button, by double-clicking a page in the page list, by double-clicking the page title in the bottom bar, or by double-clicking/right-clicking a page tab), and duplicate or delete pages.
+- Create new pages using the **New page** button, rename pages inline (via the rename button, by double-clicking a page in the page list, by double-clicking the page title in the bottom bar, or by double-clicking/right-clicking a page tab), and duplicate or delete pages.
 - Sort pages by date (`Older to newer`, `Newer to older`) or alphabetically (`A to Z`, `Z to A`) in the page list, or reorder them via drag-and-drop in both the page list and page tabs.
 - Each page preserves its own undo/redo history, cursor position, and folded sections when switching pages.
 - Copy or print page calculations, and import/export `.num` files in the desktop app.
