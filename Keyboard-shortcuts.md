@@ -30,7 +30,7 @@
 | **Click a page link answer** | Open the referenced page |
 | **Click a line number** (above active line) | Insert `lineX` into the active expression |
 | **Click a red line number / Error** | View error details for that line |
-| **Double-click page in page list / page title / page tab** | Rename the page inline |
+| **Double-click page in page list / page tab** | Rename the page inline |
 | **Right-click a page tab** (bottom bar) | Open tab context menu (Rename, Duplicate, Delete) |
 | **Scroll wheel on page tabs** (bottom bar) | Scroll horizontally through page tabs |
 | **Double-click item in User Definitions** | Load the function or unit into the form for editing |
