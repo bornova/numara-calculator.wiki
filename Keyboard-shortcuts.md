@@ -5,7 +5,7 @@
 | `Cmd+N` | `Ctrl+N` | Create a new page |
 | `Cmd+D` | `Ctrl+D` | Clear the current page |
 | `Cmd+P` | `Ctrl+P` | Print the current page |
-| `Cmd+,` | `Ctrl+,` *(Linux)* | Open Settings *(Desktop)* |
+| `Cmd+,` | `Ctrl+,` | Open Settings |
 | `Shift+Tab` | `Shift+Tab` | Open or close the page list (when not docked or in Tabs mode) |
 | `Esc` | `Esc` | Close open modal, dropdown, search panel, or app window (when **Close app on Esc key** is enabled) |
 

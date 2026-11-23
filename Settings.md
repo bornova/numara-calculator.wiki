@@ -1,4 +1,4 @@
-> Any setting modified from its default value displays a blue indicator dot next to its control. Clicking the indicator dot resets that individual setting back to its default.
+> Any setting modified from its default value displays an orange indicator dot next to its control. Clicking the indicator dot resets that individual setting back to its default.
 
 ### General
 
@@ -19,7 +19,7 @@
 `Always on top` On | Off (Default) *(Desktop only)*
 - Keep the Numara window floating on top of all other application windows on the screen.
 
-`Start at login` On | Off (Default) *(Desktop only)*
+`Start at login` On | Off (Default) *(macOS and Windows only)*
 - Start Numara automatically when logging into your computer.
 
 `Start with blank page` On | Off (Default)
@@ -100,7 +100,7 @@
   For example, `'2+3'`, `parse('2+3')`, `range('1:10')`, and `unit('5cm')` use the numeric output setting, whereas `sqrt(4)` will always return the number `2` regardless of the setting because the input is a number.
 
   - `Number` (Default): Standard JavaScript double-precision (`64-bit` floating-point) numbers.
-  - `BigNumber`: Arbitrary-precision decimal numbers with higher precision than standard JavaScript numbers. *(Caution: Using `BigNumber` is not compatible with function plotting or some Math.js functions and may affect performance.)*
+  - `BigNumber`: Arbitrary-precision decimal numbers with higher precision than standard JavaScript numbers. *(Caution: Using `BigNumber` may break function plotting for some expressions, is not compatible with some Math.js functions, and may affect performance.)*
   - `Fraction`: Exact rational numbers stored in terms of a numerator and denominator (e.g. `1/3 + 1/6` outputs `1/2`).
 
 `Matrix type` Matrix (Default) | Array
@@ -159,7 +159,7 @@
 #### Currency
 
 `Enabled` On (Default) | Off
-- Enable currency conversions and currency code/symbol recognition. Exchange rates are provided by [frankfurter.dev](https://frankfurter.dev). *(Note: When turned Off, currencies already registered in the current session are removed after restarting the app.)*
+- Enable exchange rate updates and cross-currency conversions (rates provided by [frankfurter.dev](https://frankfurter.dev)). When Off, currency symbols and ISO codes remain usable as standalone units without exchange-rate conversions.
 
 `Rate update interval` On start (Default) | 1 hour | 3 hours | 6 hours | 12 hours | Manual
 - Set how often currency exchange rates are updated in the background, or select `Manual` to update only when clicking the **Update now** refresh button next to the selector (requires `Currency` to be Enabled).

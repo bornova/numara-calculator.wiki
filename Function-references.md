@@ -1150,15 +1150,16 @@ Syntax: `column(x, index)`
 Also see: [row](#row), [matrixFromColumns](#matrixfromcolumns)
 
 #### concat
-Concatenate matrices. By default, the matrices are concatenated by the last dimension. The dimension on which to concatenate can be provided as last argument.
+Concatenate two or more arrays/matrices, or two or more strings; one input is also accepted. Only arrays/matrices take an optional final dimension (one-based; default: last).
 
-Syntax: `concat(A, B, C, ...)` `concat(A, B, C, ..., dim)`
+Syntax: `concat(A, B, ...)` `concat(A, B, ..., dim)` `concat(str1, str2, ...)`
 
 	A = [1, 2; 5, 6]
 	B = [3, 4; 7, 8]
 	concat(A, B)
 	concat(A, B, 1)
 	concat(A, B, 2)
+	concat("hello", " ", "world")
 
 Also see: [det](#det), [diag](#diag), [identity](#identity), [inv](#inv), [ones](#ones), [range](#range), [size](#size), [squeeze](#squeeze), [subset](#subset), [trace](#trace), [transpose](#transpose), [zeros](#zeros)
 
@@ -1810,11 +1811,12 @@ Syntax: `lgamma(n)`
 Also see: [gamma](#gamma)
 
 #### multinomial
-Multinomial Coefficients compute the number of ways of picking a1, a2, ..., ai unordered outcomes from `n` possibilities. multinomial takes one array of integers as an argument. The following condition must be enforced: every ai > 0.
+Computes the number of ways of dividing a1 + a2 + ... + an distinct items into n unordered groups of sizes a1, a2, ..., an: the multinomial coefficient (a1 + ... + an)! / (a1! ... an!). Takes the ai as argument list, or one one-dimensional array or Matrix of nonnegative integers.
 
-Syntax: `multinomial(A)`
+Syntax: `multinomial(a1, a2, ..., an)` `multinomial(A)`
 
 	multinomial([1, 2, 1])
+	multinomial([2, 0, 1])
 
 Also see: [combinations](#combinations), [factorial](#factorial)
 

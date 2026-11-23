@@ -70,7 +70,7 @@ Plot functions can also reference numeric variables defined earlier on the page 
 
 ### Currency calculations
 
-When enabled, Numara fetches exchange rates from [frankfurter.dev](https://frankfurter.dev) and registers currencies as units. You can use three-letter ISO currency codes (case-insensitive) or currency symbols (`$`, `€`, `£`, `¥`, `₹`, `₩`, `₽`, `₺`, `R$`, `₪`, `₱`, `฿`, `₫`, `₴`, `₦`, `zł`, `Kč`, `₿`, etc.) in calculations such as `1 usd to eur`, `$10 to EUR`, `10 € to USD`, `R$50 to USD`, and `25 hours * $50/hr`.
+Currency symbols (`$`, `€`, `£`, `¥`, `₹`, `₩`, `₽`, `₺`, `R$`, `₪`, `₱`, `฿`, `₫`, `₴`, `₦`, `zł`, `Kč`, `₿`, etc.) and three-letter ISO currency codes (case-insensitive) work as calculation units (e.g. `$10 + $5`, `100 EUR + 50 EUR`, or `25 hours * $50/hr`). When **Currency** is enabled in settings, Numara fetches exchange rates from [frankfurter.dev](https://frankfurter.dev) so you can convert between currencies such as `1 usd to eur`, `$10 to EUR`, `10 € to USD`, and `R$50 to USD`. When disabled, rate fetching and cross-currency conversions are turned off while currency symbols and codes remain usable as standalone units.
 
 ### Commenting
 
@@ -127,7 +127,7 @@ Custom functions, constants, and objects can be added and managed in the **User 
 - **Parameters** *(optional)*: Comma-separated parameter names for functions (e.g. `x, y, z`). Leave blank for constants or objects (or enter `()` for zero-argument functions).
 - **Expression or multi-line JS body**: A single expression (e.g. `x + y + z`, `123`, or `{ base: 300, bonus: 1.25 }`) or a multi-line JavaScript function body (e.g. `return x + y + z`).
 
-For example, with `xyz(x, y, z) = x + y + z`, `myConstant = 123`, and `rates = { base: 300, bonus: 1.25 }`, `xyz(1, 2, 3)` outputs `6`, `myConstant` outputs `123`, and `rates.base * rates.bonus` outputs `375`. User-defined functions also have access to all Math.js functions and constants directly (e.g. `sum(x, y)`) or via `math`, as well as `luxon` (`DateTime`), `nerdamer`, and `formulajs` in their scope. Saved items can be edited (by clicking the edit icon or double-clicking the item) or deleted directly from the list.
+For example, with `xyz(x, y, z) = x + y + z`, `myConstant = 123`, and `rates = { base: 300, bonus: 1.25 }`, `xyz(1, 2, 3)` outputs `6`, `myConstant` outputs `123`, and `rates.base * rates.bonus` outputs `375`. User-defined functions also have access to all Math.js functions and constants directly (e.g. `sum(x, y)`) or via `math`, as well as `luxon` (`DateTime`), `nerdamer`, and `formulajs` in their scope. Saved items can be edited (by clicking the edit icon or double-clicking the item) or deleted from the list.
 
 #### Units
 

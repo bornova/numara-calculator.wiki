@@ -138,7 +138,6 @@
 |yd||
 |mi||
 |li||
-|rd||
 |ch||
 |mil||
 |meters|deca, hecto, kilo, mega, giga, tera, peta, exa, zetta, yotta, ronna, quetta, deci, centi, milli, micro, nano, pico, femto, atto, zepto, yocto, ronto, quecto|
@@ -148,6 +147,7 @@
 |miles||
 |links||
 |rods||
+|rd||
 |chains||
 |angstroms||
 
