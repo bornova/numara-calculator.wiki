@@ -121,7 +121,7 @@ Clicking the page name in the output panel opens that page directly, and hoverin
 
 #### Functions
 
-Custom functions, constants, and objects can be added and managed in the **User Defined Functions & Units** dialog under the **Functions** tab:
+Custom functions, constants, and objects can be added and managed in the **User Defined Functions & Units** dialog under the **Functions** tab (or switched to **Code** view to write definitions in v7-style JavaScript object syntax, which is synced with **Form** view and remembered across sessions):
 
 - **Name**: Identifier for the function, constant, or object (e.g. `xyz`, `myConstant`, or `rates`).
 - **Parameters** *(optional)*: Comma-separated parameter names for functions (e.g. `x, y, z`). Leave blank for constants or objects (or enter `()` for zero-argument functions).
@@ -131,7 +131,7 @@ For example, with `xyz(x, y, z) = x + y + z`, `myConstant = 123`, and `rates = {
 
 #### Units
 
-Custom units can be added and managed under the **Units** tab:
+Custom units can be added and managed under the **Units** tab (in either **Form** or **Code** view):
 
 - **Unit name**: Identifier for the unit (e.g. `xunit`).
 - **Definition**: Base unit definition (e.g. `12 foot`).

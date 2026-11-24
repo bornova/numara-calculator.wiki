@@ -9,11 +9,11 @@
 `Zoom level` Smaller | Normal (Default) | Larger
 - Set the overall UI zoom level across typography, icons, controls, and panels.
 
-`Page list position` Auto (Default) | Floating | Docked | Tabs
+`Page list position` Auto (Default) | Floating | Docked | Tabs *(Auto and Docked are desktop-only; Floating is default on mobile)*
 - Set the position and display mode of the page list:
-  - `Auto` (Default): Automatically docks the page list side panel when the window is wider than `900px` and switches to a floating slide-out drawer on narrower windows.
-  - `Floating`: Always displays the page list as a slide-out overlay drawer when clicking the page name in the bottom bar (or pressing `Shift+Tab`).
-  - `Docked`: Keeps the page list permanently docked on the left side of the window. Drag the page list border to resize its width (`210px` – `510px`), or double-click the border to reset it to the default width (`265px`). On narrower windows, a toggle button in the page list header switches between `Docked` and `Auto`.
+  - `Auto` (Default on desktop): Automatically docks the page list side panel when the window is wider than `900px` and switches to a floating slide-out drawer on narrower windows. Not available on mobile.
+  - `Floating` (Default on mobile): Always displays the page list as a slide-out overlay drawer when clicking the page name in the bottom bar (or pressing `Shift+Tab`).
+  - `Docked` *(Desktop only)*: Keeps the page list permanently docked on the left side of the window. Drag the page list border to resize its width (`210px` – `510px`), or double-click the border to reset it to the default width (`265px`). On narrower windows, a toggle button in the page list header switches between `Docked` and `Auto`. Not available on mobile.
   - `Tabs`: Displays pages as horizontal scrollable tabs directly in the bottom bar instead of a side panel, with left/right scroll arrows when tabs overflow.
 
 `Always on top` On | Off (Default) *(Desktop only)*
